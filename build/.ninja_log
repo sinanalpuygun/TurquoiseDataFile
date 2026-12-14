@@ -1,5 +1,15 @@
 # ninja log v7
-1	19	1797253796038859374	CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o	31c15bb7ceffece1
-1	16	1797253712763099451	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o	639274bed1bd4a4
-1	16	1797253712763267387	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o	62ef7b10e74b42af
-1	91	1797253855758219628	TURQUOISEDataFile	bc048c76be4dc5d6
+2	378	1797267864836522540	CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o	7f191afee62f52f0
+1	336	1797267658857803254	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o	30310ac99246ef04
+2	384	1797267658858056182	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o	a53b016d96e13d6d
+378	468	1797267865212532607	TURQUOISEDataFile	4719bf582eb24ba8
+2	38	1797267658858810812	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_type.cpp.o	f66a3613c43a358a
+2	327	1797267658858362427	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o	dc82871b9955387
+2	337	1797267658858605517	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o	ab75e8d78c1c1b52
+4	454	1797267658860657390	CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_float.cpp.o	cd13526c6b33d946
+3	464	1797267658859553795	CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_int.cpp.o	ceff8a6b450fa2bd
+6	464	1797267658862456972	CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_registry.cpp.o	808f167be0d1dc05
+3	474	1797267658859293970	CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_bool.cpp.o	51d0fcd5a1ae2bfb
+5	484	1797267658861439869	CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_string.cpp.o	c8561435b0f77bbb
+5	493	1797267658861139494	CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_list.cpp.o	7cfaf2750acc3604
+3	664	1797267658859080115	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parser.cpp.o	2b22a8c133e4206b

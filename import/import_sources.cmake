@@ -1,9 +1,21 @@
 set(
     PROJECT_SOURCES
+    # MAIN
     ${PROJECT_SOURCE_DIR}/main.cpp
+    # Parser
     ${PROJECT_SOURCE_DIR}/parse/src/parse_header.cpp
     ${PROJECT_SOURCE_DIR}/parse/src/parse_sub_header.cpp
     ${PROJECT_SOURCE_DIR}/parse/src/parse_commend.cpp
     ${PROJECT_SOURCE_DIR}/parse/src/parse_multi_command.cpp
-    # Guard
+    ${PROJECT_SOURCE_DIR}/parse/src/parse_type.cpp
+    ${PROJECT_SOURCE_DIR}/parse/src/parser.cpp
+    # Type
+    ${PROJECT_SOURCE_DIR}/type/src/type_bool.cpp
+    ${PROJECT_SOURCE_DIR}/type/src/type_int.cpp
+    ${PROJECT_SOURCE_DIR}/type/src/type_float.cpp
+    ${PROJECT_SOURCE_DIR}/type/src/type_list.cpp
+    ${PROJECT_SOURCE_DIR}/type/src/type_string.cpp
+    ${PROJECT_SOURCE_DIR}/type/src/type_registry.cpp
+    # File
+    ${PROJECT_SOURCE_DIR}/io/src/io_writer.cpp
 )

@@ -10,7 +10,7 @@ if cmake --build build; then
     echo "Project starting..."
 
     pushd build > /dev/null || exit 1
-    ./TURQUOISE2DENGINE
+    ./TURQUOISEDataFile
     APP_EXIT=$?
     popd > /dev/null || exit 1
 

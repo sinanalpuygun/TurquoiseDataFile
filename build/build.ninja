@@ -53,7 +53,7 @@ build CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o: CXX_COMPILER__TURQUOISEDa
   CONFIG = Debug
   DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o.d
   FLAGS = -g -std=gnu++17
-  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
   OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
   OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src
   TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
@@ -62,7 +62,7 @@ build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o: CXX_COM
   CONFIG = Debug
   DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o.d
   FLAGS = -g -std=gnu++17
-  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
   OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
   OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src
   TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
@@ -71,7 +71,7 @@ build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o: CXX
   CONFIG = Debug
   DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o.d
   FLAGS = -g -std=gnu++17
-  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
   OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
   OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src
   TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
@@ -80,7 +80,7 @@ build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o: CXX_CO
   CONFIG = Debug
   DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o.d
   FLAGS = -g -std=gnu++17
-  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
   OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
   OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src
   TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
@@ -89,9 +89,90 @@ build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o: 
   CONFIG = Debug
   DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o.d
   FLAGS = -g -std=gnu++17
-  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
   OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
   OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_type.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_type.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_type.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parser.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parser.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parser.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/parse/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_bool.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/type/src/type_bool.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_bool.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/type/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_int.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/type/src/type_int.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_int.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/type/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_float.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/type/src/type_float.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_float.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/type/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_list.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/type/src/type_list.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_list.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/type/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_string.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/type/src/type_string.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_string.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/type/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_registry.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/type/src/type_registry.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_registry.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/type/src
+  TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+
+build CMakeFiles/TURQUOISEDataFile.dir/src/io/src/io_writer.cpp.o: CXX_COMPILER__TURQUOISEDataFile_unscanned_Debug /home/nyxren/Code/C++/TurquoiseDataFile/src/io/src/io_writer.cpp || cmake_object_order_depends_target_TURQUOISEDataFile
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/src/io/src/io_writer.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  INCLUDES = -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/io/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/type/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include
+  OBJECT_DIR = CMakeFiles/TURQUOISEDataFile.dir
+  OBJECT_FILE_DIR = CMakeFiles/TURQUOISEDataFile.dir/src/io/src
   TARGET_SUPPORT_DIR = CMakeFiles/TURQUOISEDataFile.dir
 
 
@@ -102,7 +183,7 @@ build CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o: 
 #############################################
 # Link the executable TURQUOISEDataFile
 
-build TURQUOISEDataFile: CXX_EXECUTABLE_LINKER__TURQUOISEDataFile_Debug CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o
+build TURQUOISEDataFile: CXX_EXECUTABLE_LINKER__TURQUOISEDataFile_Debug CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_type.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parser.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_bool.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_int.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_float.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_list.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_string.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/type/src/type_registry.cpp.o CMakeFiles/TURQUOISEDataFile.dir/src/io/src/io_writer.cpp.o
   CONFIG = Debug
   DEP_FILE = CMakeFiles/TURQUOISEDataFile.dir/link.d
   FLAGS = -g

@@ -13,11 +13,27 @@ set(
     ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_headerkind.hpp
     ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_headerresult.hpp
     ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_subheaderresult.hpp
+    ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_result.hpp
+    ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_error.hpp
+    ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_type_outpud.hpp
     # Parse
     ${PROJECT_SOURCE_DIR}/parse/include/value_node.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/parse_header.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/parse_sub_header.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/parse_commend.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/parse_multi_command.hpp
-    
+    ${PROJECT_SOURCE_DIR}/parse/include/parse_type.hpp
+    ${PROJECT_SOURCE_DIR}/parse/include/parser.hpp
+    # Type
+    ${PROJECT_SOURCE_DIR}/type/include/type_bool.hpp
+    ${PROJECT_SOURCE_DIR}/type/include/type_int.hpp
+    ${PROJECT_SOURCE_DIR}/type/include/type_float.hpp
+    ${PROJECT_SOURCE_DIR}/type/include/type_list.hpp
+    ${PROJECT_SOURCE_DIR}/type/include/type_string.hpp
+    ${PROJECT_SOURCE_DIR}/type/include/type_registry.hpp
+    # Type Model
+    ${PROJECT_SOURCE_DIR}/type/model/include/type_mdl_code.hpp
+    ${PROJECT_SOURCE_DIR}/type/model/include/type_mdl_spec.hpp
+    # File
+    ${PROJECT_SOURCE_DIR}/io/include/io_writer.hpp
 )
