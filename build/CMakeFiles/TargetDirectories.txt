@@ -1,3 +1,0 @@
-/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/TURQUOISEDataFile.dir
-/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/edit_cache.dir
-/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/rebuild_cache.dir
