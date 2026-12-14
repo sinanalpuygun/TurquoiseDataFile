@@ -1,2 +1,11 @@
 .directory
+secret/
 /secret/
+dist/
+/dist/
+build/
+/build/
+/.cache/
+.clangd
+run.bat
+run.sh

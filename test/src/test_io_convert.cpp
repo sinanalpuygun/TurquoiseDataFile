@@ -5,8 +5,9 @@
 #include "io_tqd_to_json.hpp"
 #include "io_reader.hpp"
 #include "io_writer.hpp"
+
 #include <chrono>
-#include <ctime>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -21,23 +22,39 @@ namespace TQDF::Test {
 
 namespace {
 
-std::string getCurrentTimestamp() {
-    const auto now = std::chrono::system_clock::now();
-    const auto wholeSeconds = std::chrono::time_point_cast<std::chrono::seconds>(now);
-    const auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(now - wholeSeconds).count();
+using SteadyClock = std::chrono::steady_clock;
 
-    const std::time_t nowTime = std::chrono::system_clock::to_time_t(wholeSeconds);
+std::string formatDuration(SteadyClock::duration dur) {
+    const auto totalNs = std::chrono::duration_cast<std::chrono::nanoseconds>(dur).count();
+    if (totalNs < 0) {
+        return "0 us";
+    }
 
-    std::tm localTm{};
-#if defined(_WIN32)
-    localtime_s(&localTm, &nowTime);
-#else
-    localtime_r(&nowTime, &localTm);
-#endif
+    const double us = static_cast<double>(totalNs) / 1000.0;
+    if (us < 1000.0) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(2) << us << " us";
+        return oss.str();
+    }
 
+    const double ms = us / 1000.0;
+    if (ms < 1000.0) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(2) << ms << " ms";
+        return oss.str();
+    }
+
+    const double totalSec = ms / 1000.0;
+    if (totalSec < 60.0) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(2) << totalSec << " sn";
+        return oss.str();
+    }
+
+    const auto wholeMinutes = static_cast<long long>(totalSec / 60.0);
+    const double remSec = totalSec - static_cast<double>(wholeMinutes) * 60.0;
     std::ostringstream oss;
-    oss << std::put_time(&localTm, "%Y-%m-%d %H:%M:%S")
-        << '.' << std::setfill('0') << std::setw(3) << millis;
+    oss << wholeMinutes << " dk " << std::fixed << std::setprecision(1) << remSec << " sn";
     return oss.str();
 }
 
@@ -123,12 +140,9 @@ bool runReadSpeedComparison(
     TQDF::Parse::Parser& parser,
     std::size_t iterations = 250
 ) {
-    using Clock = std::chrono::steady_clock;
-
     std::cout << "[CONVERT_TEST_4] readTqdfFile vs readTqdfBinFile (" << iterations << " iterations) ->\n";
-    std::cout << "Start Time: " << getCurrentTimestamp() << '\n';
 
-    const auto textStart = Clock::now();
+    const auto textStart = SteadyClock::now();
     for (std::size_t i = 0; i < iterations; ++i) {
         const auto res = TQDF::IO::readTqdfFile(tqdfBase, gc, parser);
         if (!res.ok) {
@@ -137,9 +151,9 @@ bool runReadSpeedComparison(
             return false;
         }
     }
-    const auto textEnd = Clock::now();
+    const auto textEnd = SteadyClock::now();
 
-    const auto binStart = Clock::now();
+    const auto binStart = SteadyClock::now();
     for (std::size_t i = 0; i < iterations; ++i) {
         const auto res = TQDF::IO::readTqdfBinFile(binBase, gc);
         if (!res.ok) {
@@ -147,26 +161,24 @@ bool runReadSpeedComparison(
             return false;
         }
     }
-    const auto binEnd = Clock::now();
+    const auto binEnd = SteadyClock::now();
 
-    const double textTotalUs = static_cast<double>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(textEnd - textStart).count()
-    ) / 1000.0;
-    const double binTotalUs = static_cast<double>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(binEnd - binStart).count()
-    ) / 1000.0;
+    const auto textDur = textEnd - textStart;
+    const auto binDur = binEnd - binStart;
+    const auto textAvgDur = textDur / static_cast<long long>(iterations);
+    const auto binAvgDur = binDur / static_cast<long long>(iterations);
 
-    const double textAvgUs = textTotalUs / static_cast<double>(iterations);
-    const double binAvgUs = binTotalUs / static_cast<double>(iterations);
-    const double ratio = (binTotalUs > 0.0) ? (textTotalUs / binTotalUs) : 0.0;
+    const double textNs = static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(textDur).count());
+    const double binNs = static_cast<double>(std::chrono::duration_cast<std::chrono::nanoseconds>(binDur).count());
+    const double ratio = (binNs > 0.0) ? (textNs / binNs) : 0.0;
 
     std::cout << std::fixed << std::setprecision(2)
-              << "  readTqdfFile    total: " << textTotalUs << " us (" << (textTotalUs / 1000.0)
-              << " ms) | avg: " << textAvgUs << " us\n"
-              << "  readTqdfBinFile total: " << binTotalUs << " us (" << (binTotalUs / 1000.0)
-              << " ms) | avg: " << binAvgUs << " us\n"
-              << "  Speedup factor       : " << ratio << "x\n";
-    std::cout << "Finish Time: " << getCurrentTimestamp() << '\n';
+              << "  readTqdfFile    total: " << formatDuration(textDur)
+              << " | avg: " << formatDuration(textAvgDur) << '\n'
+              << "  readTqdfBinFile total: " << formatDuration(binDur)
+              << " | avg: " << formatDuration(binAvgDur) << '\n'
+              << "  Speedup factor       : " << ratio << "x\n"
+              << "  Duration             : " << formatDuration(textDur + binDur) << '\n';
     return true;
 }
 
@@ -188,7 +200,7 @@ bool runConvertTests(
 
     // 1. json_to_tqdf (JSON -> TQDF sections & write)
     std::cout << "[CONVERT_TEST_1] json_to_tqdf ->\n";
-    std::cout << "Start Time: " << getCurrentTimestamp() << '\n';
+    const auto t1Start = SteadyClock::now();
 
     const auto convRes = TQDF::IO::jsonToTqdf(sampleJson, gc);
     if (!convRes.ok) {
@@ -203,14 +215,15 @@ bool runConvertTests(
         return false;
     }
 
+    const auto t1Dur = SteadyClock::now() - t1Start;
     std::cout << "JSON bytes: " << sampleJson.size()
               << " | Sections count: " << convRes.sections.size()
               << " | Output: " << TQDF::IO::normalizeTqdfPath(fromJsonBase.string()) << '\n';
-    std::cout << "Finish Time: " << getCurrentTimestamp() << '\n';
+    std::cout << "Duration: " << formatDuration(t1Dur) << '\n';
 
     // 2. Read back converted TQDF and run tqdf_to_json
     std::cout << "[CONVERT_TEST_2] tqdf_to_json ->\n";
-    std::cout << "Start Time: " << getCurrentTimestamp() << '\n';
+    const auto t2Start = SteadyClock::now();
 
     const auto readBack = TQDF::IO::readTqdfFile(fromJsonBase.string(), gc, parser);
     if (!readBack.ok) {
@@ -226,13 +239,14 @@ bool runConvertTests(
         return false;
     }
 
+    const auto t2Dur = SteadyClock::now() - t2Start;
     std::cout << "Exported JSON bytes: " << exportedJson.size()
               << " | Saved JSON: " << jsonOutPath.string() << '\n';
-    std::cout << "Finish Time: " << getCurrentTimestamp() << '\n';
+    std::cout << "Duration: " << formatDuration(t2Dur) << '\n';
 
     // 3. tqdf_to_bin & bin_to_tqdf round-trip
     std::cout << "[CONVERT_TEST_3] tqdf_to_bin / bin_to_tqdf ->\n";
-    std::cout << "Start Time: " << getCurrentTimestamp() << '\n';
+    const auto t3Start = SteadyClock::now();
 
     const auto binBuffer = TQDF::IO::tqdfToBin(readBack.sections);
     const fs::path binBase = fs::path(assetDir) / "from_json_large_bin";
@@ -253,10 +267,11 @@ bool runConvertTests(
         return false;
     }
 
+    const auto t3Dur = SteadyClock::now() - t3Start;
     std::cout << "Binary bytes: " << binBuffer.size()
               << " | Restored sections: " << binReadRes.sections.size()
               << " | Round-trip match: OK\n";
-    std::cout << "Finish Time: " << getCurrentTimestamp() << '\n';
+    std::cout << "Duration: " << formatDuration(t3Dur) << '\n';
 
     // 4. Read speed comparison on larger payload
     if (!runReadSpeedComparison(fromJsonBase.string(), binBase.string(), gc, parser, 250)) {

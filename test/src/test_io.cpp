@@ -5,7 +5,6 @@
 
 #include <chrono>
 #include <cstddef>
-#include <ctime>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
@@ -19,23 +18,39 @@ namespace TQDF::Test {
 
 namespace {
 
-std::string getCurrentTimestamp() {
-    const auto now = std::chrono::system_clock::now();
-    const auto wholeSeconds = std::chrono::time_point_cast<std::chrono::seconds>(now);
-    const auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(now - wholeSeconds).count();
+using SteadyClock = std::chrono::steady_clock;
 
-    const std::time_t nowTime = std::chrono::system_clock::to_time_t(wholeSeconds);
+std::string formatDuration(SteadyClock::duration dur) {
+    const auto totalNs = std::chrono::duration_cast<std::chrono::nanoseconds>(dur).count();
+    if (totalNs < 0) {
+        return "0 us";
+    }
 
-    std::tm localTm{};
-#if defined(_WIN32)
-    localtime_s(&localTm, &nowTime);
-#else
-    localtime_r(&nowTime, &localTm);
-#endif
+    const double us = static_cast<double>(totalNs) / 1000.0;
+    if (us < 1000.0) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(2) << us << " us";
+        return oss.str();
+    }
 
+    const double ms = us / 1000.0;
+    if (ms < 1000.0) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(2) << ms << " ms";
+        return oss.str();
+    }
+
+    const double totalSec = ms / 1000.0;
+    if (totalSec < 60.0) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(2) << totalSec << " sn";
+        return oss.str();
+    }
+
+    const auto wholeMinutes = static_cast<long long>(totalSec / 60.0);
+    const double remSec = totalSec - static_cast<double>(wholeMinutes) * 60.0;
     std::ostringstream oss;
-    oss << std::put_time(&localTm, "%Y-%m-%d %H:%M:%S")
-        << '.' << std::setfill('0') << std::setw(3) << millis;
+    oss << wholeMinutes << " dk " << std::fixed << std::setprecision(1) << remSec << " sn";
     return oss.str();
 }
 
@@ -120,26 +135,27 @@ bool runIoTests(
     const auto initialMap = collectDocumentMap(parsed.rootSection, parser);
 
     std::cout << "[IO_TEST_1] Write -> " << tqdfFile.string() << '\n';
-    std::cout << "Start Time: " << getCurrentTimestamp() << '\n';
+    const auto writeStart = SteadyClock::now();
     std::string ioError;
     if (!TQDF::IO::writeTqdfFile(baseNoExt.string(), initialMap, &ioError, true)) {
         std::cerr << "[IO_TEST] Write error: " << ioError << '\n';
         return false;
     }
-    std::cout << "Finish Time: " << getCurrentTimestamp() << '\n';
+    std::cout << "Duration: " << formatDuration(SteadyClock::now() - writeStart) << '\n';
 
     std::cout << "[IO_TEST_2] Read -> " << tqdfFile.string() << '\n';
-    std::cout << "Start Time: " << getCurrentTimestamp() << '\n';
+    const auto readStart = SteadyClock::now();
     const auto readRes = TQDF::IO::readTqdfFile(baseNoExt.string(), gc, parser);
     if (!readRes.ok) {
         std::cerr << "[IO_TEST] Read error: "
                   << (readRes.error.has_value() ? readRes.error->message : "unknown error") << '\n';
         return false;
     }
+    const auto readDur = SteadyClock::now() - readStart;
     std::cout << readRes.resolvedPath
               << " | sections: " << readRes.sections.size()
               << " | headerTree roots: " << readRes.headerTree.size() << '\n';
-    std::cout << "Finish Time: " << getCurrentTimestamp() << '\n';
+    std::cout << "Duration: " << formatDuration(readDur) << '\n';
 
     return true;
 }

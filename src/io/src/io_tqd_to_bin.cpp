@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace TQDF::IO {
@@ -12,7 +13,23 @@ namespace TQDF::IO {
 namespace {
 
 constexpr char kMagic[8] = {'T', 'Q', 'D', 'F', 'B', 'I', 'N', '1'};
-constexpr std::uint32_t kFormatVersion = 1U;
+constexpr std::uint32_t kFormatVersion = 2U;
+
+struct StringPool {
+    std::vector<std::string_view> entries;
+    std::unordered_map<std::string_view, std::uint32_t> indexByView;
+
+    std::uint32_t intern(std::string_view str) {
+        const auto it = indexByView.find(str);
+        if (it != indexByView.end()) {
+            return it->second;
+        }
+        const auto id = static_cast<std::uint32_t>(entries.size());
+        entries.push_back(str);
+        indexByView.emplace(str, id);
+        return id;
+    }
+};
 
 template <typename T>
 void appendPod(std::vector<std::uint8_t>& buf, T value) {
@@ -20,13 +37,24 @@ void appendPod(std::vector<std::uint8_t>& buf, T value) {
     buf.insert(buf.end(), bytes, bytes + sizeof(T));
 }
 
-void appendString(std::vector<std::uint8_t>& buf, std::string_view str) {
-    appendPod<std::uint64_t>(buf, static_cast<std::uint64_t>(str.size()));
+void appendRawString(std::vector<std::uint8_t>& buf, std::string_view str) {
+    appendPod<std::uint32_t>(buf, static_cast<std::uint32_t>(str.size()));
     const auto* bytes = reinterpret_cast<const std::uint8_t*>(str.data());
     buf.insert(buf.end(), bytes, bytes + str.size());
 }
 
-void appendNode(std::vector<std::uint8_t>& buf, const Data::Node* node) {
+void collectStringsFromNode(const Data::Node* node, StringPool& pool) {
+    const Data::ValueKind kind = (node != nullptr) ? node->kind() : Data::ValueKind::Null;
+    if (kind == Data::ValueKind::String) {
+        (void)pool.intern(node->as_string());
+    } else if (kind == Data::ValueKind::List) {
+        for (const Data::Node* item : node->items()) {
+            collectStringsFromNode(item, pool);
+        }
+    }
+}
+
+void appendNode(std::vector<std::uint8_t>& buf, const Data::Node* node, const StringPool& pool) {
     const Data::ValueKind kind = (node != nullptr) ? node->kind() : Data::ValueKind::Null;
     appendPod<std::uint8_t>(buf, static_cast<std::uint8_t>(kind));
 
@@ -43,14 +71,16 @@ void appendNode(std::vector<std::uint8_t>& buf, const Data::Node* node) {
         case Data::ValueKind::Float:
             appendPod<double>(buf, node->as_float());
             break;
-        case Data::ValueKind::String:
-            appendString(buf, node->as_string());
+        case Data::ValueKind::String: {
+            const std::uint32_t strId = pool.indexByView.at(node->as_string());
+            appendPod<std::uint32_t>(buf, strId);
             break;
+        }
         case Data::ValueKind::List: {
             const auto& items = node->items();
-            appendPod<std::uint64_t>(buf, static_cast<std::uint64_t>(items.size()));
+            appendPod<std::uint32_t>(buf, static_cast<std::uint32_t>(items.size()));
             for (const Data::Node* item : items) {
-                appendNode(buf, item);
+                appendNode(buf, item, pool);
             }
             break;
         }
@@ -60,20 +90,39 @@ void appendNode(std::vector<std::uint8_t>& buf, const Data::Node* node) {
 } // namespace
 
 std::vector<std::uint8_t> tqdfToBin(const DocumentMap& sections) {
+    StringPool pool;
+    pool.entries.reserve(sections.size() * 4);
+    pool.indexByView.reserve(sections.size() * 4);
+
+    for (const auto& [sectionPath, entry] : sections) {
+        (void)pool.intern(sectionPath);
+        for (const auto& [key, valPtr] : entry.fields) {
+            (void)pool.intern(key);
+            collectStringsFromNode(static_cast<const Data::Node*>(valPtr), pool);
+        }
+    }
+
     std::vector<std::uint8_t> buf;
-    buf.reserve(256);
+    buf.reserve(256 + pool.entries.size() * 8);
 
     buf.insert(buf.end(), kMagic, kMagic + sizeof(kMagic));
     appendPod<std::uint32_t>(buf, kFormatVersion);
-    appendPod<std::uint64_t>(buf, static_cast<std::uint64_t>(sections.size()));
 
+    // String table
+    appendPod<std::uint32_t>(buf, static_cast<std::uint32_t>(pool.entries.size()));
+    for (std::string_view s : pool.entries) {
+        appendRawString(buf, s);
+    }
+
+    // Sections
+    appendPod<std::uint32_t>(buf, static_cast<std::uint32_t>(sections.size()));
     for (const auto& [sectionPath, entry] : sections) {
-        appendString(buf, sectionPath);
-        appendPod<std::uint64_t>(buf, static_cast<std::uint64_t>(entry.fields.size()));
+        appendPod<std::uint32_t>(buf, pool.indexByView.at(sectionPath));
+        appendPod<std::uint32_t>(buf, static_cast<std::uint32_t>(entry.fields.size()));
 
         for (const auto& [key, valPtr] : entry.fields) {
-            appendString(buf, key);
-            appendNode(buf, static_cast<const Data::Node*>(valPtr));
+            appendPod<std::uint32_t>(buf, pool.indexByView.at(key));
+            appendNode(buf, static_cast<const Data::Node*>(valPtr), pool);
         }
     }
 

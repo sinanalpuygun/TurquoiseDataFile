@@ -15,7 +15,7 @@ namespace TQDF::IO {
 namespace {
 
 constexpr char kMagic[8] = {'T', 'Q', 'D', 'F', 'B', 'I', 'N', '1'};
-constexpr std::uint32_t kFormatVersion = 1U;
+constexpr std::uint32_t kFormatVersion = 2U;
 
 class BinReader {
 public:
@@ -37,9 +37,9 @@ public:
         return true;
     }
 
-    bool readString(std::string& out, std::string& err) {
-        std::uint64_t len = 0;
-        if (!readPod<std::uint64_t>(len, err)) {
+    bool readRawString(std::string& out, std::string& err) {
+        std::uint32_t len = 0;
+        if (!readPod<std::uint32_t>(len, err)) {
             return false;
         }
         const auto strLen = static_cast<std::size_t>(len);
@@ -52,7 +52,24 @@ public:
         return true;
     }
 
-    Data::Node* readNode(Guard::GarbageCollector& gc, std::string& err) {
+    bool readStringRef(const std::vector<std::string>& stringTable, std::string& out, std::string& err) {
+        std::uint32_t id = 0;
+        if (!readPod<std::uint32_t>(id, err)) {
+            return false;
+        }
+        if (static_cast<std::size_t>(id) >= stringTable.size()) {
+            err = "Binary veride gecersiz string table indeksi.";
+            return false;
+        }
+        out = stringTable[static_cast<std::size_t>(id)];
+        return true;
+    }
+
+    Data::Node* readNode(
+        const std::vector<std::string>& stringTable,
+        Guard::GarbageCollector& gc,
+        std::string& err
+    ) {
         std::uint8_t rawKind = 0;
         if (!readPod<std::uint8_t>(rawKind, err)) {
             return nullptr;
@@ -87,19 +104,19 @@ public:
             }
             case Data::ValueKind::String: {
                 std::string strVal;
-                if (!readString(strVal, err)) {
+                if (!readStringRef(stringTable, strVal, err)) {
                     return nullptr;
                 }
                 return gc.create<Data::Node>(std::move(strVal));
             }
             case Data::ValueKind::List: {
-                std::uint64_t count = 0;
-                if (!readPod<std::uint64_t>(count, err)) {
+                std::uint32_t count = 0;
+                if (!readPod<std::uint32_t>(count, err)) {
                     return nullptr;
                 }
                 Data::Node* listNode = gc.create<Data::Node>(Data::ValueKind::List);
-                for (std::uint64_t i = 0; i < count; ++i) {
-                    Data::Node* item = readNode(gc, err);
+                for (std::uint32_t i = 0; i < count; ++i) {
+                    Data::Node* item = readNode(stringTable, gc, err);
                     if (item == nullptr) {
                         return nullptr;
                     }
@@ -151,30 +168,45 @@ BinToTqdfResult binToTqdf(
         return BinToTqdfResult{false, {}, "Desteklenmeyen binary format surumu."};
     }
 
-    std::uint64_t sectionCount = 0;
-    if (!reader.readPod<std::uint64_t>(sectionCount, err)) {
+    std::uint32_t stringCount = 0;
+    if (!reader.readPod<std::uint32_t>(stringCount, err)) {
+        return BinToTqdfResult{false, {}, err};
+    }
+
+    std::vector<std::string> stringTable;
+    stringTable.reserve(static_cast<std::size_t>(stringCount));
+    for (std::uint32_t i = 0; i < stringCount; ++i) {
+        std::string s;
+        if (!reader.readRawString(s, err)) {
+            return BinToTqdfResult{false, {}, err};
+        }
+        stringTable.push_back(std::move(s));
+    }
+
+    std::uint32_t sectionCount = 0;
+    if (!reader.readPod<std::uint32_t>(sectionCount, err)) {
         return BinToTqdfResult{false, {}, err};
     }
 
     DocumentMap sections;
-    for (std::uint64_t s = 0; s < sectionCount; ++s) {
+    for (std::uint32_t s = 0; s < sectionCount; ++s) {
         std::string sectionPath;
-        if (!reader.readString(sectionPath, err)) {
+        if (!reader.readStringRef(stringTable, sectionPath, err)) {
             return BinToTqdfResult{false, {}, err};
         }
 
-        std::uint64_t fieldCount = 0;
-        if (!reader.readPod<std::uint64_t>(fieldCount, err)) {
+        std::uint32_t fieldCount = 0;
+        if (!reader.readPod<std::uint32_t>(fieldCount, err)) {
             return BinToTqdfResult{false, {}, err};
         }
 
         auto& entry = sections[sectionPath];
-        for (std::uint64_t f = 0; f < fieldCount; ++f) {
+        for (std::uint32_t f = 0; f < fieldCount; ++f) {
             std::string key;
-            if (!reader.readString(key, err)) {
+            if (!reader.readStringRef(stringTable, key, err)) {
                 return BinToTqdfResult{false, {}, err};
             }
-            Data::Node* valNode = reader.readNode(gc, err);
+            Data::Node* valNode = reader.readNode(stringTable, gc, err);
             if (valNode == nullptr) {
                 return BinToTqdfResult{false, {}, err};
             }

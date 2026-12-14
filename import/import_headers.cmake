@@ -1,5 +1,7 @@
 set(
     PROJECT_HEADERS
+    ${PROJECT_SOURCE_DIR}
+    ${PROJECT_SOURCE_DIR}/tqd.hpp
     # Guard
     ${PROJECT_SOURCE_DIR}/guard/include/garbage_type.hpp
     ${PROJECT_SOURCE_DIR}/guard/include/garbage_trace.hpp

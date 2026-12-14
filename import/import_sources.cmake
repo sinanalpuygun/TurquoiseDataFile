@@ -1,5 +1,6 @@
 set(
     PROJECT_SOURCES
+    ${PROJECT_SOURCE_DIR}/tqd.cpp
     # MAIN
     ${PROJECT_SOURCE_DIR}/main.cpp
     # Parser
