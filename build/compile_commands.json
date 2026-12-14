@@ -1,0 +1,32 @@
+[
+{
+  "directory": "/home/nyxren/Code/C++/TurquoiseDataFile/build",
+  "command": "/usr/bin/clang++ -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -g -std=gnu++17 -o CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o -c /home/nyxren/Code/C++/TurquoiseDataFile/src/main.cpp",
+  "file": "/home/nyxren/Code/C++/TurquoiseDataFile/src/main.cpp",
+  "output": "/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/nyxren/Code/C++/TurquoiseDataFile/build",
+  "command": "/usr/bin/clang++ -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -g -std=gnu++17 -o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o -c /home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_header.cpp",
+  "file": "/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_header.cpp",
+  "output": "/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o"
+},
+{
+  "directory": "/home/nyxren/Code/C++/TurquoiseDataFile/build",
+  "command": "/usr/bin/clang++ -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -g -std=gnu++17 -o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o -c /home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_sub_header.cpp",
+  "file": "/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_sub_header.cpp",
+  "output": "/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o"
+},
+{
+  "directory": "/home/nyxren/Code/C++/TurquoiseDataFile/build",
+  "command": "/usr/bin/clang++ -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -g -std=gnu++17 -o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o -c /home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_commend.cpp",
+  "file": "/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_commend.cpp",
+  "output": "/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_commend.cpp.o"
+},
+{
+  "directory": "/home/nyxren/Code/C++/TurquoiseDataFile/build",
+  "command": "/usr/bin/clang++ -I/home/nyxren/Code/C++/TurquoiseDataFile/src/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/model/include -I/home/nyxren/Code/C++/TurquoiseDataFile/src/guard/include -g -std=gnu++17 -o CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o -c /home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_multi_command.cpp",
+  "file": "/home/nyxren/Code/C++/TurquoiseDataFile/src/parse/src/parse_multi_command.cpp",
+  "output": "/home/nyxren/Code/C++/TurquoiseDataFile/build/CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_multi_command.cpp.o"
+}
+]

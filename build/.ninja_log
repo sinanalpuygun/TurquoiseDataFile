@@ -1,0 +1,5 @@
+# ninja log v7
+1	19	1797253796038859374	CMakeFiles/TURQUOISEDataFile.dir/src/main.cpp.o	31c15bb7ceffece1
+1	16	1797253712763099451	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_header.cpp.o	639274bed1bd4a4
+1	16	1797253712763267387	CMakeFiles/TURQUOISEDataFile.dir/src/parse/src/parse_sub_header.cpp.o	62ef7b10e74b42af
+1	91	1797253855758219628	TURQUOISEDataFile	bc048c76be4dc5d6

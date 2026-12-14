@@ -1,0 +1,4 @@
+If:
+  PathMatch: .*/vendor/.*
+Diagnostics:
+  UnusedIncludes: None
