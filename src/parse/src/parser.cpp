@@ -33,6 +33,7 @@ void Parser::reset() {
     multiComment_.reset();
     lastError_.reset();
     sectionsByPath_.clear();
+    sectionPathsByNode_.clear();
     sectionStack_.clear();
     rootPin_.reset();
 
@@ -40,6 +41,7 @@ void Parser::reset() {
     rootPin_.emplace(gc_.roots(), rootSection_);
     currentSection_ = rootSection_;
     sectionsByPath_[""] = rootSection_;
+    sectionPathsByNode_[rootSection_] = "";
 }
 
 void Parser::setError(std::size_t lineNumber, std::string msg) {
@@ -67,6 +69,7 @@ Data::Node* Parser::getOrCreateSectionPath(const std::vector<std::string>& segme
         auto* newSec = gc_.create<Data::Node>(Data::ValueKind::Section);
         parent->add_child_section(gc_, newSec);
         sectionsByPath_[accumPath] = newSec;
+        sectionPathsByNode_[newSec] = accumPath;
         parent = newSec;
     }
 
@@ -200,4 +203,4 @@ Model::ParseResult Parser::parseText(std::string_view source) {
     return Model::ParseResult{true, rootSection_, std::nullopt};
 }
 
-} // namespace TQDF::Parse
+} 

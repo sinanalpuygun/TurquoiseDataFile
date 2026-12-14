@@ -36,4 +36,14 @@ set(
     ${PROJECT_SOURCE_DIR}/type/model/include/type_mdl_spec.hpp
     # File
     ${PROJECT_SOURCE_DIR}/io/include/io_writer.hpp
+    ${PROJECT_SOURCE_DIR}/io/include/io_reader.hpp
+    ${PROJECT_SOURCE_DIR}/io/include/io_json_to_tqd.hpp
+    ${PROJECT_SOURCE_DIR}/io/include/io_tqd_to_json.hpp
+    ${PROJECT_SOURCE_DIR}/io/include/io_bin_to_tqd.hpp
+    ${PROJECT_SOURCE_DIR}/io/include/io_tqd_to_bin.hpp
+    # Test
+    ${PROJECT_DIR}/test/include/test_io.hpp
+    ${PROJECT_DIR}/test/include/test_io_convert.hpp
+    ${PROJECT_DIR}/test/include/test_parser.hpp
+    
 )

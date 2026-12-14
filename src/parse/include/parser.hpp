@@ -20,41 +20,49 @@
 
 namespace TQDF::Parse {
 
-class Parser {
-public:
-    explicit Parser(Guard::GarbageCollector& gc);
-    ~Parser() = default;
+    class Parser {
+        public:
+            explicit Parser(Guard::GarbageCollector& gc);
+            ~Parser() = default;
 
-    Parser(const Parser&) = delete;
-    Parser& operator=(const Parser&) = delete;
+            Parser(const Parser&) = delete;
+            Parser& operator=(const Parser&) = delete;
 
-    [[nodiscard]] Model::ParseResult parseText(std::string_view source);
-    [[nodiscard]] bool parseLine(std::string_view rawLine, std::size_t lineNumber);
+            [[nodiscard]] Model::ParseResult parseText(std::string_view source);
+            [[nodiscard]] bool parseLine(std::string_view rawLine, std::size_t lineNumber);
 
-    [[nodiscard]] Data::Node* rootSection() const noexcept { return rootSection_; }
-    [[nodiscard]] Data::Node* currentSection() const noexcept { return currentSection_; }
-    [[nodiscard]] const std::optional<Model::ParseError>& lastError() const noexcept { return lastError_; }
+            [[nodiscard]] Data::Node* rootSection() const noexcept { return rootSection_; }
+            [[nodiscard]] Data::Node* currentSection() const noexcept { return currentSection_; }
+            [[nodiscard]] const std::optional<Model::ParseError>& lastError() const noexcept { return lastError_; }
+            [[nodiscard]] std::string sectionPathOf(const Data::Node* section) const {
+                if (section == nullptr) {
+                    return {};
+                }
+                const auto it = sectionPathsByNode_.find(section);
+                return (it != sectionPathsByNode_.end()) ? it->second : std::string{};
+            }
 
-    void reset();
+            void reset();
 
-private:
-    Data::Node* getOrCreateSectionPath(const std::vector<std::string>& segments);
-    bool handleFieldLine(std::string_view trimmedLine, std::size_t lineNumber);
-    void setError(std::size_t lineNumber, std::string msg);
+        private:
+            Data::Node* getOrCreateSectionPath(const std::vector<std::string>& segments);
+            bool handleFieldLine(std::string_view trimmedLine, std::size_t lineNumber);
+            void setError(std::size_t lineNumber, std::string msg);
 
-    Guard::GarbageCollector& gc_;
-    Type::TypeRegistry typeRegistry_{};
-    ParseMultiComment multiComment_;
-    ParseComment singleComment_;
-    ParseHeader headerParser_;
-    ParseSubHeader subHeaderParser_;
+            Guard::GarbageCollector& gc_;
+            Type::TypeRegistry typeRegistry_{};
+            ParseMultiComment multiComment_;
+            ParseComment singleComment_;
+            ParseHeader headerParser_;
+            ParseSubHeader subHeaderParser_;
 
-    Data::Node* rootSection_{nullptr};
-    Data::Node* currentSection_{nullptr};
-    std::optional<Guard::RootRef<Data::Node>> rootPin_{};
-    std::unordered_map<std::string, Data::Node*> sectionsByPath_{};
-    std::vector<Data::Node*> sectionStack_{};
-    std::optional<Model::ParseError> lastError_{};
-};
+            Data::Node* rootSection_{nullptr};
+            Data::Node* currentSection_{nullptr};
+            std::optional<Guard::RootRef<Data::Node>> rootPin_{};
+            std::unordered_map<std::string, Data::Node*> sectionsByPath_{};
+            std::unordered_map<const Data::Node*, std::string> sectionPathsByNode_{};
+            std::vector<Data::Node*> sectionStack_{};
+            std::optional<Model::ParseError> lastError_{};
+    };
 
-} // namespace TQDF::Parse
+} 

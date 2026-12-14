@@ -18,4 +18,13 @@ set(
     ${PROJECT_SOURCE_DIR}/type/src/type_registry.cpp
     # File
     ${PROJECT_SOURCE_DIR}/io/src/io_writer.cpp
+    ${PROJECT_SOURCE_DIR}/io/src/io_reader.cpp
+    ${PROJECT_SOURCE_DIR}/io/src/io_json_to_tqd.cpp
+    ${PROJECT_SOURCE_DIR}/io/src/io_tqd_to_json.cpp
+    ${PROJECT_SOURCE_DIR}/io/src/io_bin_to_tqd.cpp
+    ${PROJECT_SOURCE_DIR}/io/src/io_tqd_to_bin.cpp
+    # Test
+    ${PROJECT_DIR}/test/src/test_io.cpp
+    ${PROJECT_DIR}/test/src/test_io_convert.cpp
+    ${PROJECT_DIR}/test/src/test_parser.cpp
 )

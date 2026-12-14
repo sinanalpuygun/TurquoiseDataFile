@@ -53,6 +53,7 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${PROJECT_INCLUDE_DIR}
+    ${PROJECT_DIR}/test/include
     ${PROJECT_SOURCE_DIR}/guard/include
     ${PROJECT_SOURCE_DIR}/parse/include
     ${PROJECT_SOURCE_DIR}/io/include

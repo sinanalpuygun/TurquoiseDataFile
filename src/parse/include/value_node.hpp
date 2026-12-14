@@ -33,12 +33,10 @@ namespace TQDF::Data {
             explicit Node(std::string v) noexcept : kind_(ValueKind::String), str_val_(std::move(v)) {}
 
             [[nodiscard]] ValueKind kind() const noexcept { return kind_; }
-
             [[nodiscard]] bool as_bool() const noexcept { return bool_val_; }
             [[nodiscard]] std::int64_t as_int() const noexcept { return int_val_; }
             [[nodiscard]] double as_float() const noexcept { return float_val_; }
             [[nodiscard]] const std::string& as_string() const noexcept { return str_val_; }
-
             [[nodiscard]] const std::vector<Node*>& items() const noexcept { return list_items_; }
             [[nodiscard]] const std::vector<FieldEntry>& fields() const noexcept { return fields_; }
             [[nodiscard]] const std::vector<Node*>& children() const noexcept { return child_sections_; }
