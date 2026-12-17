@@ -1,0 +1,164 @@
+{
+  "chunk_0": {
+    "active": true,
+    "flags": [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false],
+    "id": 1,
+    "label": "sector_0",
+    "positions": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5],
+    "scale": 1.25,
+    "sub": {
+      "count": 32,
+      "mass": 10,
+      "names": ["node_0_0", "node_0_1", "node_0_2", "node_0_3", "node_0_4", "node_0_5", "node_0_6", "node_0_7"]
+    }
+  },
+  "chunk_1": {
+    "active": false,
+    "flags": [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false],
+    "id": 101,
+    "label": "sector_1",
+    "positions": [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5],
+    "scale": 1.4,
+    "sub": {
+      "count": 64,
+      "mass": 12.5,
+      "names": ["node_1_0", "node_1_1", "node_1_2", "node_1_3", "node_1_4", "node_1_5", "node_1_6", "node_1_7"]
+    }
+  },
+  "chunk_10": {
+    "active": true,
+    "flags": [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false],
+    "id": 1001,
+    "label": "sector_10",
+    "positions": [10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5],
+    "scale": 2.75,
+    "sub": {
+      "count": 352,
+      "mass": 35,
+      "names": ["node_10_0", "node_10_1", "node_10_2", "node_10_3", "node_10_4", "node_10_5", "node_10_6", "node_10_7"]
+    }
+  },
+  "chunk_11": {
+    "active": false,
+    "flags": [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true],
+    "id": 1101,
+    "label": "sector_11",
+    "positions": [11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.5],
+    "scale": 2.9,
+    "sub": {
+      "count": 384,
+      "mass": 37.5,
+      "names": ["node_11_0", "node_11_1", "node_11_2", "node_11_3", "node_11_4", "node_11_5", "node_11_6", "node_11_7"]
+    }
+  },
+  "chunk_2": {
+    "active": true,
+    "flags": [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true],
+    "id": 201,
+    "label": "sector_2",
+    "positions": [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5],
+    "scale": 1.55,
+    "sub": {
+      "count": 96,
+      "mass": 15,
+      "names": ["node_2_0", "node_2_1", "node_2_2", "node_2_3", "node_2_4", "node_2_5", "node_2_6", "node_2_7"]
+    }
+  },
+  "chunk_3": {
+    "active": false,
+    "flags": [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false],
+    "id": 301,
+    "label": "sector_3",
+    "positions": [3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5],
+    "scale": 1.7,
+    "sub": {
+      "count": 128,
+      "mass": 17.5,
+      "names": ["node_3_0", "node_3_1", "node_3_2", "node_3_3", "node_3_4", "node_3_5", "node_3_6", "node_3_7"]
+    }
+  },
+  "chunk_4": {
+    "active": true,
+    "flags": [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false],
+    "id": 401,
+    "label": "sector_4",
+    "positions": [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5],
+    "scale": 1.85,
+    "sub": {
+      "count": 160,
+      "mass": 20,
+      "names": ["node_4_0", "node_4_1", "node_4_2", "node_4_3", "node_4_4", "node_4_5", "node_4_6", "node_4_7"]
+    }
+  },
+  "chunk_5": {
+    "active": false,
+    "flags": [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true],
+    "id": 501,
+    "label": "sector_5",
+    "positions": [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5],
+    "scale": 2,
+    "sub": {
+      "count": 192,
+      "mass": 22.5,
+      "names": ["node_5_0", "node_5_1", "node_5_2", "node_5_3", "node_5_4", "node_5_5", "node_5_6", "node_5_7"]
+    }
+  },
+  "chunk_6": {
+    "active": true,
+    "flags": [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false],
+    "id": 601,
+    "label": "sector_6",
+    "positions": [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5],
+    "scale": 2.15,
+    "sub": {
+      "count": 224,
+      "mass": 25,
+      "names": ["node_6_0", "node_6_1", "node_6_2", "node_6_3", "node_6_4", "node_6_5", "node_6_6", "node_6_7"]
+    }
+  },
+  "chunk_7": {
+    "active": false,
+    "flags": [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false],
+    "id": 701,
+    "label": "sector_7",
+    "positions": [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5],
+    "scale": 2.3,
+    "sub": {
+      "count": 256,
+      "mass": 27.5,
+      "names": ["node_7_0", "node_7_1", "node_7_2", "node_7_3", "node_7_4", "node_7_5", "node_7_6", "node_7_7"]
+    }
+  },
+  "chunk_8": {
+    "active": true,
+    "flags": [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true],
+    "id": 801,
+    "label": "sector_8",
+    "positions": [8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5],
+    "scale": 2.45,
+    "sub": {
+      "count": 288,
+      "mass": 30,
+      "names": ["node_8_0", "node_8_1", "node_8_2", "node_8_3", "node_8_4", "node_8_5", "node_8_6", "node_8_7"]
+    }
+  },
+  "chunk_9": {
+    "active": false,
+    "flags": [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false],
+    "id": 901,
+    "label": "sector_9",
+    "positions": [9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5, 24, 24.5],
+    "scale": 2.6,
+    "sub": {
+      "count": 320,
+      "mass": 32.5,
+      "names": ["node_9_0", "node_9_1", "node_9_2", "node_9_3", "node_9_4", "node_9_5", "node_9_6", "node_9_7"]
+    }
+  },
+  "meta": {
+    "enabled": true,
+    "tags": ["engine", "benchmark", "tokat", "tqdf", "binary"],
+    "title": "TQDF Large Convert & Benchmark",
+    "version": 3
+  }
+}

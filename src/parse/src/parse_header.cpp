@@ -3,10 +3,18 @@
 #include <cctype>
 
 namespace TQDF::Parse {
-
     namespace {
         bool isSpaceChar(unsigned char ch) noexcept {
             return std::isspace(ch) != 0;
+        }
+        std::string toLowerAscii(std::string_view input) {
+            std::string lower;
+            lower.reserve(input.size());
+            for (char ch : input) {
+                const unsigned char uch = static_cast<unsigned char>(ch);
+                lower.push_back(static_cast<char>(std::tolower(uch)));
+            }
+            return lower;
         }
     }
 
@@ -29,9 +37,9 @@ namespace TQDF::Parse {
             return false;
         }
 
-        const std::string inner = trimAllWhitespace(
+        const std::string inner = toLowerAscii(trimAllWhitespace(
             std::string_view(trimmedLine).substr(1, trimmedLine.size() - 2)
-        );
+        ));
 
         if (inner.empty()) {
             return false;

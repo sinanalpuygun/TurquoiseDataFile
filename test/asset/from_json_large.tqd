@@ -1,0 +1,187 @@
+[chunk_0]
+    bool active: true
+    list flags: [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false]
+    int id: 1
+    string label: "sector_0"
+    list positions: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5]
+    float scale: 1.25
+[end]
+
+[chunk_0.sub]
+    int count: 32
+    int mass: 10
+    list names: ["node_0_0", "node_0_1", "node_0_2", "node_0_3", "node_0_4", "node_0_5", "node_0_6", "node_0_7"]
+[end]
+
+[chunk_1]
+    bool active: false
+    list flags: [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false]
+    int id: 101
+    string label: "sector_1"
+    list positions: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5]
+    float scale: 1.4
+[end]
+
+[chunk_1.sub]
+    int count: 64
+    float mass: 12.5
+    list names: ["node_1_0", "node_1_1", "node_1_2", "node_1_3", "node_1_4", "node_1_5", "node_1_6", "node_1_7"]
+[end]
+
+[chunk_10]
+    bool active: true
+    list flags: [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false]
+    int id: 1001
+    string label: "sector_10"
+    list positions: [10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5]
+    float scale: 2.75
+[end]
+
+[chunk_10.sub]
+    int count: 352
+    int mass: 35
+    list names: ["node_10_0", "node_10_1", "node_10_2", "node_10_3", "node_10_4", "node_10_5", "node_10_6", "node_10_7"]
+[end]
+
+[chunk_11]
+    bool active: false
+    list flags: [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true]
+    int id: 1101
+    string label: "sector_11"
+    list positions: [11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.5]
+    float scale: 2.9
+[end]
+
+[chunk_11.sub]
+    int count: 384
+    float mass: 37.5
+    list names: ["node_11_0", "node_11_1", "node_11_2", "node_11_3", "node_11_4", "node_11_5", "node_11_6", "node_11_7"]
+[end]
+
+[chunk_2]
+    bool active: true
+    list flags: [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true]
+    int id: 201
+    string label: "sector_2"
+    list positions: [2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5]
+    float scale: 1.55
+[end]
+
+[chunk_2.sub]
+    int count: 96
+    int mass: 15
+    list names: ["node_2_0", "node_2_1", "node_2_2", "node_2_3", "node_2_4", "node_2_5", "node_2_6", "node_2_7"]
+[end]
+
+[chunk_3]
+    bool active: false
+    list flags: [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false]
+    int id: 301
+    string label: "sector_3"
+    list positions: [3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5]
+    float scale: 1.7
+[end]
+
+[chunk_3.sub]
+    int count: 128
+    float mass: 17.5
+    list names: ["node_3_0", "node_3_1", "node_3_2", "node_3_3", "node_3_4", "node_3_5", "node_3_6", "node_3_7"]
+[end]
+
+[chunk_4]
+    bool active: true
+    list flags: [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false]
+    int id: 401
+    string label: "sector_4"
+    list positions: [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5]
+    float scale: 1.85
+[end]
+
+[chunk_4.sub]
+    int count: 160
+    int mass: 20
+    list names: ["node_4_0", "node_4_1", "node_4_2", "node_4_3", "node_4_4", "node_4_5", "node_4_6", "node_4_7"]
+[end]
+
+[chunk_5]
+    bool active: false
+    list flags: [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true]
+    int id: 501
+    string label: "sector_5"
+    list positions: [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5]
+    int scale: 2
+[end]
+
+[chunk_5.sub]
+    int count: 192
+    float mass: 22.5
+    list names: ["node_5_0", "node_5_1", "node_5_2", "node_5_3", "node_5_4", "node_5_5", "node_5_6", "node_5_7"]
+[end]
+
+[chunk_6]
+    bool active: true
+    list flags: [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false]
+    int id: 601
+    string label: "sector_6"
+    list positions: [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5]
+    float scale: 2.15
+[end]
+
+[chunk_6.sub]
+    int count: 224
+    int mass: 25
+    list names: ["node_6_0", "node_6_1", "node_6_2", "node_6_3", "node_6_4", "node_6_5", "node_6_6", "node_6_7"]
+[end]
+
+[chunk_7]
+    bool active: false
+    list flags: [false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false]
+    int id: 701
+    string label: "sector_7"
+    list positions: [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5]
+    float scale: 2.3
+[end]
+
+[chunk_7.sub]
+    int count: 256
+    float mass: 27.5
+    list names: ["node_7_0", "node_7_1", "node_7_2", "node_7_3", "node_7_4", "node_7_5", "node_7_6", "node_7_7"]
+[end]
+
+[chunk_8]
+    bool active: true
+    list flags: [false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true]
+    int id: 801
+    string label: "sector_8"
+    list positions: [8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5]
+    float scale: 2.45
+[end]
+
+[chunk_8.sub]
+    int count: 288
+    int mass: 30
+    list names: ["node_8_0", "node_8_1", "node_8_2", "node_8_3", "node_8_4", "node_8_5", "node_8_6", "node_8_7"]
+[end]
+
+[chunk_9]
+    bool active: false
+    list flags: [true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false, false, true, false]
+    int id: 901
+    string label: "sector_9"
+    list positions: [9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21, 21.5, 22, 22.5, 23, 23.5, 24, 24.5]
+    float scale: 2.6
+[end]
+
+[chunk_9.sub]
+    int count: 320
+    float mass: 32.5
+    list names: ["node_9_0", "node_9_1", "node_9_2", "node_9_3", "node_9_4", "node_9_5", "node_9_6", "node_9_7"]
+[end]
+
+[meta]
+    bool enabled: true
+    list tags: ["engine", "benchmark", "tokat", "tqdf", "binary"]
+    string title: "TQDF Large Convert & Benchmark"
+    int version: 3
+[end]
+

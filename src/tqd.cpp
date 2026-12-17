@@ -1,4 +1,9 @@
 #include "tqd.hpp"
+#include "io_bin_to_tqd.hpp"
+#include "io_json_to_tqd.hpp"
+#include "io_reader.hpp"
+#include "io_tqd_to_bin.hpp"
+#include "io_tqd_to_json.hpp"
 
 #include <fstream>
 #include <sstream>
@@ -55,7 +60,7 @@ void setError(std::string* outError, std::string_view msg) {
     }
 }
 
-} 
+} // namespace
 
 Guard::GarbageCollector& sharedGc() {
     static Guard::GarbageCollector gc;
@@ -200,4 +205,4 @@ bool convertJSONtoTQD(
     return convertJSONtoTQD(jsonPath, tqdPath, sharedGc(), outError, pretty);
 }
 
-} 
+} // namespace TQDF

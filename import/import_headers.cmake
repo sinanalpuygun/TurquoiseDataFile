@@ -43,9 +43,12 @@ set(
     ${PROJECT_SOURCE_DIR}/io/include/io_tqd_to_json.hpp
     ${PROJECT_SOURCE_DIR}/io/include/io_bin_to_tqd.hpp
     ${PROJECT_SOURCE_DIR}/io/include/io_tqd_to_bin.hpp
+    # Query
+    ${PROJECT_SOURCE_DIR}/query/include/section_query.hpp
+    ${PROJECT_SOURCE_DIR}/query/include/value_ref.hpp
     # Test
     ${PROJECT_DIR}/test/include/test_io.hpp
     ${PROJECT_DIR}/test/include/test_io_convert.hpp
     ${PROJECT_DIR}/test/include/test_parser.hpp
-    
+    ${PROJECT_DIR}/test/include/test_type.hpp
 )

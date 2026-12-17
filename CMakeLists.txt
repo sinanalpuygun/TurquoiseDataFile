@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TQDF_ENABLE_INSTALL "Install tqdf static library and headers" ON)
+option(TQDF_BUILD_TESTS "Build test sources and enable TQDF_MODE_TEST" OFF)
 set(TQDF_MODE "RUN" CACHE STRING "Build mode for executable: TEST, DEV, or RUN")
 set_property(CACHE TQDF_MODE PROPERTY STRINGS TEST DEV RUN)
 
@@ -40,6 +41,8 @@ set(PROJECT_IMPORT_DIR ${PROJECT_DIR}/import)
 set(PROJECT_SOURCE_DIR ${PROJECT_DIR}/src)
 set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
 
+add_compile_definitions(PROJECT_DIR="${PROJECT_DIR}")
+
 include("${PROJECT_IMPORT_DIR}/import_headers.cmake")
 include("${PROJECT_IMPORT_DIR}/import_sources.cmake")
 
@@ -50,11 +53,12 @@ set(_TQDF_ALL_INCLUDE_DIRS
     ${PROJECT_SOURCE_DIR}/parse/include
     ${PROJECT_SOURCE_DIR}/io/include
     ${PROJECT_SOURCE_DIR}/type/include
+    ${PROJECT_SOURCE_DIR}/query/include
     ${PROJECT_SOURCE_DIR}/type/model/include
     ${PROJECT_SOURCE_DIR}/parse/model/include
 )
 
-# Kutuphane kaynaklari: main.cpp ve test/*.cpp haric tutulur
+# Saf kutuphane ve paket kaynaklari: main.cpp ve tum test/*.cpp dosyalari haric tutulur
 set(TQDF_LIB_SOURCES ${PROJECT_SOURCES})
 list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/src/main\\.cpp$")
 list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/test/.*\\.cpp$")
@@ -68,17 +72,31 @@ target_include_directories(tqdf
         $<INSTALL_INTERFACE:include/tqdf>
 )
 
+set(TQDF_EXE_SOURCES ${PROJECT_SOURCES})
+list(FILTER TQDF_EXE_SOURCES EXCLUDE REGEX ".*/test/.*\\.cpp$")
+
+if(TQDF_BUILD_TESTS)
+    list(APPEND TQDF_EXE_SOURCES
+        ${PROJECT_DIR}/test/src/test_io.cpp
+        ${PROJECT_DIR}/test/src/test_io_convert.cpp
+        ${PROJECT_DIR}/test/src/test_type.cpp
+        ${PROJECT_DIR}/test/src/test_parser.cpp
+    )
+endif()
+
 add_executable(${PROJECT_NAME}
     ${PROJECT_HEADERS}
-    ${PROJECT_SOURCES}
+    ${TQDF_EXE_SOURCES}
 )
+
+target_link_libraries(${PROJECT_NAME} PRIVATE TQDF::tqdf)
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${_TQDF_ALL_INCLUDE_DIRS}
     ${PROJECT_DIR}/test/include
 )
 
-if(TQDF_MODE STREQUAL "TEST")
+if(TQDF_BUILD_TESTS)
     target_compile_definitions(${PROJECT_NAME} PRIVATE TQDF_MODE_TEST)
 elseif(TQDF_MODE STREQUAL "DEV")
     target_compile_definitions(${PROJECT_NAME} PRIVATE TQDF_MODE_DEV)

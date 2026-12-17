@@ -1,16 +1,9 @@
 #pragma once
 
 #include "garbage_collector.hpp"
-#include "io_bin_to_tqd.hpp"
-#include "io_json_to_tqd.hpp"
-#include "io_reader.hpp"
-#include "io_tqd_to_bin.hpp"
-#include "io_tqd_to_json.hpp"
 #include "io_writer.hpp"
 #include "parser.hpp"
-#include "value_node.hpp"
-
-#include <cstddef>
+#include "section_query.hpp"
 #include <string>
 #include <string_view>
 
@@ -20,6 +13,10 @@ struct ReadTqdResult {
     bool ok{false};
     IO::DocumentMap sections{};
     std::string error{};
+
+    [[nodiscard]] Query::SectionQuery query() const noexcept {
+        return Query::SectionQuery{sections};
+    }
 };
 
 [[nodiscard]] Guard::GarbageCollector& sharedGc();

@@ -24,8 +24,12 @@ set(
     ${PROJECT_SOURCE_DIR}/io/src/io_tqd_to_json.cpp
     ${PROJECT_SOURCE_DIR}/io/src/io_bin_to_tqd.cpp
     ${PROJECT_SOURCE_DIR}/io/src/io_tqd_to_bin.cpp
+    # Query
+    ${PROJECT_SOURCE_DIR}/query/src/section_query.cpp
+    ${PROJECT_SOURCE_DIR}/query/src/value_ref.cpp
     # Test
     ${PROJECT_DIR}/test/src/test_io.cpp
     ${PROJECT_DIR}/test/src/test_io_convert.cpp
     ${PROJECT_DIR}/test/src/test_parser.cpp
+    ${PROJECT_DIR}/test/src/test_type.cpp
 )

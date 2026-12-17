@@ -22,6 +22,14 @@ std::string_view trimView(std::string_view sv) noexcept {
 
     return sv.substr(start, end - start);
 }
+std::string toLowerAscii(std::string_view sv) {
+    std::string out;
+    out.reserve(sv.size());
+    for (char ch : sv) {
+        out.push_back(static_cast<char>(std::tolower(static_cast<unsigned char>(ch))));
+    }
+    return out;
+}
 
 } // namespace
 
@@ -55,6 +63,7 @@ Data::Node* Parser::getOrCreateSectionPath(const std::vector<std::string>& segme
     std::string accumPath;
 
     for (const std::string& seg : segments) {
+        const std::string normSeg = toLowerAscii(seg);
         if (!accumPath.empty()) {
             accumPath.push_back('.');
         }
