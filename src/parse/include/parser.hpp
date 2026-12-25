@@ -6,6 +6,7 @@
 #include "parse_header.hpp"
 #include "parse_mdl_error.hpp"
 #include "parse_mdl_result.hpp"
+#include "parse_mdl_template_field.hpp"
 #include "parse_multi_command.hpp"
 #include "parse_sub_header.hpp"
 #include "type_registry.hpp"
@@ -34,6 +35,11 @@ namespace TQDF::Parse {
             [[nodiscard]] Data::Node* rootSection() const noexcept { return rootSection_; }
             [[nodiscard]] Data::Node* currentSection() const noexcept { return currentSection_; }
             [[nodiscard]] const std::optional<Model::ParseError>& lastError() const noexcept { return lastError_; }
+            [[nodiscard]] const std::unordered_map<std::string, std::vector<Model::TemplateFieldSpec>>&
+            templateRulesBySection() const noexcept {
+                return templateRulesBySection_;
+            }
+
             [[nodiscard]] std::string sectionPathOf(const Data::Node* section) const {
                 if (section == nullptr) {
                     return {};
@@ -46,7 +52,10 @@ namespace TQDF::Parse {
 
         private:
             Data::Node* getOrCreateSectionPath(const std::vector<std::string>& segments);
+            bool handleTemplateDirective(std::string_view trimmedLine, std::size_t lineNumber);
             bool handleFieldLine(std::string_view trimmedLine, std::size_t lineNumber);
+            void recordTemplateRule(const std::string& sectionPath, const Model::TemplateFieldSpec& spec);
+            bool validateTemplates();
             void setError(std::size_t lineNumber, std::string msg);
 
             Guard::GarbageCollector& gc_;
@@ -61,6 +70,7 @@ namespace TQDF::Parse {
             std::optional<Guard::RootRef<Data::Node>> rootPin_{};
             std::unordered_map<std::string, Data::Node*> sectionsByPath_{};
             std::unordered_map<const Data::Node*, std::string> sectionPathsByNode_{};
+            std::unordered_map<std::string, std::vector<Model::TemplateFieldSpec>> templateRulesBySection_{};
             std::vector<Data::Node*> sectionStack_{};
             std::optional<Model::ParseError> lastError_{};
     };

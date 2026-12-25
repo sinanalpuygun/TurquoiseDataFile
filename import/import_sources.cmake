@@ -4,6 +4,7 @@ set(
     # MAIN
     ${PROJECT_SOURCE_DIR}/main.cpp
     # Parser
+    ${PROJECT_SOURCE_DIR}/parse/src/template.cpp
     ${PROJECT_SOURCE_DIR}/parse/src/parse_header.cpp
     ${PROJECT_SOURCE_DIR}/parse/src/parse_sub_header.cpp
     ${PROJECT_SOURCE_DIR}/parse/src/parse_commend.cpp

@@ -6,43 +6,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(TQDF_ENABLE_INSTALL "Install tqdf static library and headers" ON)
-option(TQDF_BUILD_TESTS "Build test sources and enable TQDF_MODE_TEST" OFF)
-set(TQDF_MODE "RUN" CACHE STRING "Build mode for executable: TEST, DEV, or RUN")
-set_property(CACHE TQDF_MODE PROPERTY STRINGS TEST DEV RUN)
-
-if(UNIX AND NOT APPLE)
-    set(TQDF_PLATFORM_LINUX TRUE)
-    set(TQDF_PLATFORM_WINDOWS FALSE)
-    set(_TQDF_FALLBACK_SECRET_PATH "${CMAKE_BINARY_DIR}")
-    message(STATUS "Platform: Linux (UNIX)")
-elseif(WIN32)
-    set(TQDF_PLATFORM_LINUX FALSE)
-    set(TQDF_PLATFORM_WINDOWS TRUE)
-    set(_TQDF_FALLBACK_SECRET_PATH "C:/")
-    message(STATUS "Platform: Windows (WIN32)")
-else()
-    set(TQDF_PLATFORM_LINUX FALSE)
-    set(TQDF_PLATFORM_WINDOWS FALSE)
-    set(_TQDF_FALLBACK_SECRET_PATH "${CMAKE_BINARY_DIR}")
-    message(STATUS "Platform: ${CMAKE_SYSTEM_NAME}")
-endif()
-
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/secret/local_paths.cmake")
-    include("${CMAKE_CURRENT_SOURCE_DIR}/secret/local_paths.cmake")
-    message(STATUS "local_paths.cmake loaded")
-else()
-    message(WARNING "local_paths.cmake not found! Using fallback: ${_TQDF_FALLBACK_SECRET_PATH}")
-    set(MY_SECRET_PATH "${_TQDF_FALLBACK_SECRET_PATH}")
-endif()
-
 set(PROJECT_DIR ${CMAKE_SOURCE_DIR})
 set(PROJECT_IMPORT_DIR ${PROJECT_DIR}/import)
 set(PROJECT_SOURCE_DIR ${PROJECT_DIR}/src)
 set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
 
+include("${PROJECT_IMPORT_DIR}/import_platform.cmake")
 add_compile_definitions(PROJECT_DIR="${PROJECT_DIR}")
-
 include("${PROJECT_IMPORT_DIR}/import_headers.cmake")
 include("${PROJECT_IMPORT_DIR}/import_sources.cmake")
 
@@ -58,31 +28,9 @@ set(_TQDF_ALL_INCLUDE_DIRS
     ${PROJECT_SOURCE_DIR}/parse/model/include
 )
 
-# Saf kutuphane ve paket kaynaklari: main.cpp ve tum test/*.cpp dosyalari haric tutulur
 set(TQDF_LIB_SOURCES ${PROJECT_SOURCES})
-list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/src/main\\.cpp$")
-list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/test/.*\\.cpp$")
 
-add_library(tqdf STATIC ${TQDF_LIB_SOURCES})
-add_library(TQDF::tqdf ALIAS tqdf)
-
-target_include_directories(tqdf
-    PUBLIC
-        $<BUILD_INTERFACE:${_TQDF_ALL_INCLUDE_DIRS}>
-        $<INSTALL_INTERFACE:include/tqdf>
-)
-
-set(TQDF_EXE_SOURCES ${PROJECT_SOURCES})
-list(FILTER TQDF_EXE_SOURCES EXCLUDE REGEX ".*/test/.*\\.cpp$")
-
-if(TQDF_BUILD_TESTS)
-    list(APPEND TQDF_EXE_SOURCES
-        ${PROJECT_DIR}/test/src/test_io.cpp
-        ${PROJECT_DIR}/test/src/test_io_convert.cpp
-        ${PROJECT_DIR}/test/src/test_type.cpp
-        ${PROJECT_DIR}/test/src/test_parser.cpp
-    )
-endif()
+include("${PROJECT_IMPORT_DIR}/import_build.cmake")
 
 add_executable(${PROJECT_NAME}
     ${PROJECT_HEADERS}
@@ -114,12 +62,25 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 if(TQDF_ENABLE_INSTALL)
     include(GNUInstallDirs)
 
-    install(TARGETS tqdf
+    set(_TQDF_INSTALL_TARGETS tqdf)
+    if(TQDF_BUILD_SHARED)
+        list(APPEND _TQDF_INSTALL_TARGETS tqdf_shared)
+    endif()
+
+    install(TARGETS ${_TQDF_INSTALL_TARGETS}
         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     )
 
     if(EXISTS "${PROJECT_SOURCE_DIR}/tqd.hpp")
         install(FILES "${PROJECT_SOURCE_DIR}/tqd.hpp"
+            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/tqdf
+        )
+    endif()
+
+    if(EXISTS "${PROJECT_INCLUDE_DIR}/tqdf/tqd_c.h")
+        install(FILES "${PROJECT_INCLUDE_DIR}/tqdf/tqd_c.h"
             DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/tqdf
         )
     endif()
@@ -133,3 +94,7 @@ if(TQDF_ENABLE_INSTALL)
         endif()
     endforeach()
 endif()
+if(TQDF_BUILD_TESTS AND EXISTS "${CMAKE_SOURCE_DIR}/test/cmake/test.cmake")
+    include("${CMAKE_SOURCE_DIR}/test/cmake/test.cmake")
+endif()
+

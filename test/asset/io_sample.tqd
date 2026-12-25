@@ -1,16 +1,27 @@
 [meta]
-    bool enabled: true
-    string title: "TQDF IO Test"
-    int version: 2
+    @t str data,
+    @t float x,
+    @t int y,
+    data: null,
+    bool enabled: true,
+    string title: "TQDF IO Test",
+    int version: 2,
+    x: null,
+    int y: 0,
+    float z: 0.0
 [end]
 
 [meta.physics]
-    float gravity: 9.81
-    list samples: [1, 2.5, "tokat", true]
+    string data: "01",
+    float gravity: 9.81,
+    list samples: [1, 2.5, "tokat", true],
+    float x: 1.0,
+    int y: 2
 [end]
 
 [meta.physics.position]
-    float x: 9.81
+    string data: "02",
+    float x: 9.81,
     int y: 68
 [end]
 

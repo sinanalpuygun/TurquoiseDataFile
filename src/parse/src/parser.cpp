@@ -1,8 +1,10 @@
 #include "parser.hpp"
-
+#include "type_mdl_code.hpp"
+#include "template.hpp"
 #include <cctype>
 #include <cstddef>
 #include <string>
+#include <string_view>
 #include <utility>
 
 namespace TQDF::Parse {
@@ -22,6 +24,16 @@ std::string_view trimView(std::string_view sv) noexcept {
 
     return sv.substr(start, end - start);
 }
+
+std::string_view stripTrailingComma(std::string_view sv) noexcept {
+    std::string_view out = trimView(sv);
+    if (!out.empty() && out.back() == ',') {
+        out.remove_suffix(1);
+        out = trimView(out);
+    }
+    return out;
+}
+
 std::string toLowerAscii(std::string_view sv) {
     std::string out;
     out.reserve(sv.size());
@@ -29,6 +41,70 @@ std::string toLowerAscii(std::string_view sv) {
         out.push_back(static_cast<char>(std::tolower(static_cast<unsigned char>(ch))));
     }
     return out;
+}
+
+bool tryParseTypeCode(std::string_view typeName, TQDF::Type::Model::TypeCode& outCode) noexcept {
+    using Code = TQDF::Type::Model::TypeCode;
+    if (typeName == "str" || typeName == "string") {
+        outCode = Code::String;
+        return true;
+    }
+    if (typeName == "int" || typeName == "i64") {
+        outCode = Code::Int;
+        return true;
+    }
+    if (typeName == "float" || typeName == "f64" || typeName == "double") {
+        outCode = Code::Float;
+        return true;
+    }
+    if (typeName == "bool") {
+        outCode = Code::Bool;
+        return true;
+    }
+    if (typeName == "list") {
+        outCode = Code::List;
+        return true;
+    }
+    return false;
+}
+
+const Data::Node* findFieldNode(const Data::Node* section, std::string_view key) noexcept {
+    if (section == nullptr) {
+        return nullptr;
+    }
+    for (const auto& field : section->fields()) {
+        if (field.key == key) {
+            return static_cast<const Data::Node*>(field.value_node);
+        }
+    }
+    return nullptr;
+}
+
+bool matchesExpectedType(std::string_view expectedType, Data::ValueKind kind) noexcept {
+    const std::string lower = toLowerAscii(expectedType);
+    if (lower == "str" || lower == "string") {
+        return kind == Data::ValueKind::String;
+    }
+    if (lower == "int" || lower == "i64") {
+        return kind == Data::ValueKind::Int;
+    }
+    if (lower == "float" || lower == "f64" || lower == "double") {
+        return kind == Data::ValueKind::Float || kind == Data::ValueKind::Int;
+    }
+    if (lower == "bool") {
+        return kind == Data::ValueKind::Bool;
+    }
+    if (lower == "list") {
+        return kind == Data::ValueKind::List;
+    }
+    return true;
+}
+
+bool isDescendantPath(std::string_view path, std::string_view prefix) noexcept {
+    if (prefix.empty() || path.size() <= prefix.size()) {
+        return false;
+    }
+    return path.compare(0, prefix.size(), prefix) == 0 && path[prefix.size()] == '.';
 }
 
 } // namespace
@@ -42,6 +118,7 @@ void Parser::reset() {
     lastError_.reset();
     sectionsByPath_.clear();
     sectionPathsByNode_.clear();
+    templateRulesBySection_.clear();
     sectionStack_.clear();
     rootPin_.reset();
 
@@ -58,16 +135,34 @@ void Parser::setError(std::size_t lineNumber, std::string msg) {
     }
 }
 
+void Parser::recordTemplateRule(const std::string& sectionPath, const Model::TemplateFieldSpec& spec) {
+    auto& rules = templateRulesBySection_[sectionPath];
+    for (auto& existing : rules) {
+        if (existing.name == spec.name) {
+            existing.expectedType = spec.expectedType;
+            if (spec.hasValue) {
+                existing.hasValue = true;
+                existing.rawValue = spec.rawValue;
+            }
+            return;
+        }
+    }
+    rules.push_back(spec);
+}
+
 Data::Node* Parser::getOrCreateSectionPath(const std::vector<std::string>& segments) {
     Data::Node* parent = rootSection_;
     std::string accumPath;
 
     for (const std::string& seg : segments) {
         const std::string normSeg = toLowerAscii(seg);
+        if (normSeg.empty()) {
+            continue;
+        }
         if (!accumPath.empty()) {
             accumPath.push_back('.');
         }
-        accumPath += seg;
+        accumPath += normSeg;
 
         auto found = sectionsByPath_.find(accumPath);
         if (found != sectionsByPath_.end()) {
@@ -85,20 +180,70 @@ Data::Node* Parser::getOrCreateSectionPath(const std::vector<std::string>& segme
     return parent;
 }
 
+bool Parser::handleTemplateDirective(std::string_view trimmedLine, std::size_t lineNumber) {
+    if (currentSection_ == nullptr || currentSection_ == rootSection_) {
+        setError(lineNumber, "@t bildirimi bir [header] blogu icinde olmalidir.");
+        return false;
+    }
+
+    const Model::TemplateDirectiveResult dirRes = ParseTemplate::parseDirective(trimmedLine, lineNumber);
+    if (!dirRes.ok || !dirRes.spec.has_value()) {
+        setError(
+            lineNumber,
+            dirRes.error.has_value() && !dirRes.error->message.empty()
+                ? dirRes.error->message
+                : "Gecersiz @t bildirimi."
+        );
+        return false;
+    }
+
+    const Model::TemplateFieldSpec& spec = *dirRes.spec;
+    const std::string currentPath = sectionPathOf(currentSection_);
+    recordTemplateRule(currentPath, spec);
+
+    if (spec.hasValue) {
+        TQDF::Type::Model::TypeCode typeCode{};
+        if (!tryParseTypeCode(spec.expectedType, typeCode)) {
+            setError(lineNumber, "Bilinmeyen @t tipi: " + spec.expectedType);
+            return false;
+        }
+
+        const auto parsedValue = typeRegistry_.parseWithType(typeCode, spec.rawValue, gc_);
+        if (!parsedValue.ok || parsedValue.node == nullptr) {
+            setError(
+                lineNumber,
+                parsedValue.error.empty() ? "Deger ayristirilamadi." : parsedValue.error
+            );
+            return false;
+        }
+        currentSection_->set_field(gc_, spec.name, parsedValue.node);
+        return true;
+    }
+
+    auto* nullNode = gc_.create<Data::Node>(Data::ValueKind::Null);
+    currentSection_->set_field(gc_, spec.name, nullNode);
+    return true;
+}
+
 bool Parser::handleFieldLine(std::string_view trimmedLine, std::size_t lineNumber) {
     if (currentSection_ == nullptr || currentSection_ == rootSection_) {
         setError(lineNumber, "Alan tanimi bir [header] blogu icinde olmalidir.");
         return false;
     }
 
-    const std::size_t colonPos = trimmedLine.find(':');
+    const std::string_view cleanedLine = stripTrailingComma(trimmedLine);
+    if (ParseTemplate::isTemplateDirective(cleanedLine)) {
+        return handleTemplateDirective(cleanedLine, lineNumber);
+    }
+
+    const std::size_t colonPos = cleanedLine.find(':');
     if (colonPos == std::string_view::npos) {
-        setError(lineNumber, "Gecersiz alan satiri (':' bekleniyor): " + std::string(trimmedLine));
+        setError(lineNumber, "Gecersiz alan satiri (':' bekleniyor): " + std::string(cleanedLine));
         return false;
     }
 
-    const std::string_view lhs = trimView(trimmedLine.substr(0, colonPos));
-    const std::string_view rhs = trimView(trimmedLine.substr(colonPos + 1));
+    const std::string_view lhs = trimView(cleanedLine.substr(0, colonPos));
+    const std::string_view rhs = trimView(cleanedLine.substr(colonPos + 1));
 
     const auto lhsSpec = typeRegistry_.parseLhs(lhs);
     if (!lhsSpec.error.empty()) {
@@ -115,12 +260,51 @@ bool Parser::handleFieldLine(std::string_view trimmedLine, std::size_t lineNumbe
     if (!parsedValue.ok || parsedValue.node == nullptr) {
         setError(
             lineNumber,
-            parsedValue.error.empty() ? "Deger ayrıştırılamadi." : parsedValue.error
+            parsedValue.error.empty() ? "Deger ayristirilamadi." : parsedValue.error
         );
         return false;
     }
 
     currentSection_->set_field(gc_, lhsSpec.key, parsedValue.node);
+    return true;
+}
+
+bool Parser::validateTemplates() {
+    for (const auto& [sectionPath, sectionNode] : sectionsByPath_) {
+        if (sectionNode == nullptr || sectionPath.empty()) {
+            continue;
+        }
+
+        for (const auto& [tplPath, rules] : templateRulesBySection_) {
+            if (!isDescendantPath(sectionPath, tplPath)) {
+                continue;
+            }
+
+            for (const auto& rule : rules) {
+                const Data::Node* fieldNode = findFieldNode(sectionNode, rule.name);
+                if (fieldNode == nullptr) {
+                    setError(
+                        0,
+                        "Eksik @t alani (" + tplPath + "): " + sectionPath + "." + rule.name
+                    );
+                    return false;
+                }
+
+                if (fieldNode->kind() == Data::ValueKind::Null && !rule.hasValue) {
+                    continue;
+                }
+
+                if (!matchesExpectedType(rule.expectedType, fieldNode->kind())) {
+                    setError(
+                        0,
+                        "Tip uyusmazligi (" + tplPath + "): " + sectionPath + "." + rule.name
+                    );
+                    return false;
+                }
+            }
+        }
+    }
+
     return true;
 }
 
@@ -162,10 +346,8 @@ bool Parser::parseLine(std::string_view rawLine, std::size_t lineNumber) {
             return true;
         }
 
-        if (trimmed.find(':') == std::string_view::npos) {
-            setError(lineNumber, "Gecersiz baslik satiri: " + std::string(trimmed));
-            return false;
-        }
+        setError(lineNumber, "Gecersiz baslik satiri: " + std::string(trimmed));
+        return false;
     }
 
     return handleFieldLine(trimmed, lineNumber);
@@ -208,8 +390,12 @@ Model::ParseResult Parser::parseText(std::string_view source) {
         return Model::ParseResult{false, rootSection_, lastError_};
     }
 
+    if (!validateTemplates()) {
+        return Model::ParseResult{false, rootSection_, lastError_};
+    }
+
     gc_.step();
     return Model::ParseResult{true, rootSection_, std::nullopt};
 }
 
-} 
+} // namespace TQDF::Parse

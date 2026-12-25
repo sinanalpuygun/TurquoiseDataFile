@@ -38,10 +38,15 @@ namespace TQDF::IO {
                 return;
             }
 
-            if (!currentPath.empty()) {
+           if (!currentPath.empty()) {
                 auto& entry = outSections[currentPath];
                 for (const auto& [key, valPtr] : node->fields()) {
                     entry.fields[key] = static_cast<const Data::Node*>(valPtr);
+                }
+
+                const auto& tplMap = parser.templateRulesBySection();
+                if (const auto tplIt = tplMap.find(currentPath); tplIt != tplMap.end()) {
+                    entry.templates = tplIt->second;
                 }
             }
 

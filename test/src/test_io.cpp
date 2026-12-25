@@ -69,10 +69,15 @@ void collectSectionRecursive(
         ? resolvedPath
         : std::string(fallbackPath);
 
-    if (!pathStr.empty()) {
+   if (!pathStr.empty()) {
         auto& entry = outMap[pathStr];
         for (const auto& [key, valPtr] : section->fields()) {
             entry.fields[key] = static_cast<const TQDF::Data::Node*>(valPtr);
+        }
+
+        const auto& tplMap = parser.templateRulesBySection();
+        if (const auto tplIt = tplMap.find(pathStr); tplIt != tplMap.end()) {
+            entry.templates = tplIt->second;
         }
     }
 

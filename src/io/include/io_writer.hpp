@@ -1,24 +1,26 @@
 #pragma once
 
+#include "parse_mdl_template_field.hpp"
 #include "value_node.hpp"
 
 #include <map>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace TQDF::IO {
-    
 
     using FieldMap = std::map<std::string, const Data::Node*>;
 
     struct SectionEntry {
         FieldMap fields{};
+        std::vector<Parse::Model::TemplateFieldSpec> templates{};
     };
 
     // "meta" -> { ... }, "meta.physics" -> { ... }
     using DocumentMap = std::map<std::string, SectionEntry>;
 
-    // Plain key-value map: ‘meta.title’ -> ‘\’TQDF Demo\‘’ or raw text
+    // Plain key-value map: 'meta.title' -> '"TQDF Demo"' or raw text
     using FlatStringMap = std::map<std::string, std::string>;
 
     enum class ExportFormat {
@@ -28,7 +30,7 @@ namespace TQDF::IO {
 
     [[nodiscard]] std::string normalizeTqdfPath(std::string_view filePath);
 
-    // DocumentMap -> Plain key-value map (e.g. ‘meta.physics.gravity’ -> ‘9.81’)
+    // DocumentMap -> Plain key-value map (e.g. 'meta.physics.gravity' -> '9.81')
     [[nodiscard]] FlatStringMap toMap(const DocumentMap& sections, bool includeTypeTag = false);
 
     // DocumentMap -> JSON text

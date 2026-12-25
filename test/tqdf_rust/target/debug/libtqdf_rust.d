@@ -1,0 +1,1 @@
+/home/nyxren/Code/C++/TurquoiseDataFile/tqdf_rust/target/debug/libtqdf_rust.rlib: /home/nyxren/Code/C++/TurquoiseDataFile/tqdf_rust/build.rs /home/nyxren/Code/C++/TurquoiseDataFile/tqdf_rust/src/lib.rs /home/nyxren/Code/C++/TurquoiseDataFile/tqdf_rust/src/tqdf_ffi.rs

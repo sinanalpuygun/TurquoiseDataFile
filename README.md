@@ -26,44 +26,51 @@
 
 1. **Create local compiler/tool path override (`secret/local_paths.cmake`):**
 
-       mkdir -p secret
+   ```bash
+   mkdir -p secret
+   ```
 
-   Example `secret/local_paths.cmake`:
-
-       set(CMAKE_C_COMPILER "/clang" CACHE FILEPATH "C compiler" FORCE)
-       set(CMAKE_CXX_COMPILER "/clang++" CACHE FILEPATH "C++ compiler" FORCE)
-       set(CMAKE_MAKE_PROGRAM "/ninja" CACHE FILEPATH "Ninja program" FORCE)
+   ```cmake
+   set(CMAKE_C_COMPILER "/clang" CACHE FILEPATH "C compiler" FORCE)
+   set(CMAKE_CXX_COMPILER "/clang++" CACHE FILEPATH "C++ compiler" FORCE)
+   set(CMAKE_MAKE_PROGRAM "/ninja" CACHE FILEPATH "Ninja program" FORCE)
+   ```
 
 2. **Check prerequisites:** A **C++17** compiler (`clang++`, `g++`, or `MSVC`), **CMake** (`3.12+`), and optionally **Ninja**.
+
 3. **Build the clean package (`build.sh` / `build.bat` — no test sources included):**
-- **Linux / macOS (`build.sh`):**
-
-         chmod +x build.sh
-         ./build.sh
-
-- **Windows (`build.bat`):**
-
-         build.bat
+   - **Linux / macOS (`build.sh`):**
+     ```bash
+     chmod +x build.sh
+     ./build.sh
+     ```
+   - **Windows (`build.bat`):**
+     ```bat
+     build.bat
+     ```
 
 4. **Run tests and dev/run flows (`run.sh` / `run.bat`):**
-- **Linux / macOS (`run.sh`):**
-
-         chmod +x run.sh
-         ./run.sh TEST
-
-- **Windows (`run.bat`):**
-
-         run.bat TEST
+   - **Linux / macOS (`run.sh`):**
+     ```bash
+     chmod +x run.sh
+     ./run.sh TEST
+     ```
+   - **Windows (`run.bat`):**
+     ```bat
+     run.bat TEST
+     ```
 
 5. **Or build and install manually with CMake:**
 
-       cmake -B build -G Ninja -DTQDF_BUILD_TESTS=OFF -DTQDF_MODE=RUN
-       cmake --build build
-       cmake --install build --prefix dist/tqdf-package
+   ```bash
+   cmake -B build -G Ninja -DTQDF_BUILD_TESTS=OFF -DTQDF_MODE=RUN
+   cmake --build build
+   cmake --install build --prefix dist/tqdf-package
+   ```
 
-6. **Verify generated package outputs** in `dist/tqdf-package`:
-- `dist/tqdf-package/lib/libtqdf.a`
-  - `dist/tqdf-package/include/tqdf/tqd.hpp` (plus supporting headers)
+6. **Verify generated package outputs in `dist/tqdf-package`:**
+   - `dist/tqdf-package/lib/libtqdf.a`
+   - `dist/tqdf-package/include/tqdf/tqd.hpp` (plus supporting headers)
 
 ---
 
@@ -71,27 +78,32 @@
 
 `.tqd` files group fields and lists inside `[section]` blocks closed with `[end]`. When a type prefix is omitted next to a variable name, `.tqd` treats it as a string by default:
 
-    [meta]
-        bool enabled: true
-        list tags: ["engine", "benchmark", "tokat", "tqdf", "binary"]
-        title: "TQDF Large Convert & Benchmark"
-        int version: 3
-    [end]
+```tqd
+[meta]
+    bool enabled: true,
+    list tags: ["engine", "benchmark", "tokat", "tqdf", "binary"],
+    title: "TQDF Large Convert & Benchmark",
+    int version: 3
+[end]
 
-    [chunk_0]
-        bool active: true
-        int id: 1
-        label: "sector_0"
-        float scale: 1.25
-        list flags: [true, false, false, true]
-        list positions: [0, 0.5, 1, 1.5]
-    [end]
+[chunk_0]
+    @t str title,
+    @t float scale:1.25,
+    bool active: true,
+    int id: 1,
+    label: "sector_0",
+    list flags: [true, false, false, true],
+    list positions: [0, 0.5, 1, 1.5]
+[end]
 
-    [chunk_0.sub]
-        int count: 32
-        int mass: 10
-        list names: ["node_0_0", "node_0_1", "node_0_2"]
-    [end]
+[chunk_0.sub]
+    title: "sub chunk0",
+    float scale:1.25,
+    int count: 32,
+    int mass: 10,
+    list names: ["node_0_0", "node_0_1", "node_0_2"]
+[end]
+```
 
 Rules:
 
@@ -117,125 +129,184 @@ Supported value kinds in `Data::ValueKind` and `Data::Node`:
 
 ---
 
+## Templates (`@t`)
+
+`@t` directives define section-scoped field templates inside a `[section]` block. They let you declare expected field names, optional type hints, and optional default values for entries in that block or child sections.
+
+### Syntax
+
+```tqd
+[chunk_0]
+    @t name,
+    @t str title,
+    @t int count: 32,
+    @t float scale: 1.25,
+    bool active: true
+[end]
+```
+
+- **Untyped directive (`@t name`):** Declares a template rule for `name` without forcing an explicit type prefix.
+- **Typed directive (`@t <type> name`):** Declares the expected type (`str`, `int`, `float`, `bool`, `list`) for `name`.
+- **Default value (`@t <type> name: <value>`):** Supplies a raw default value alongside the template rule.
+- **Comma delimiter:** Follow the same block delimiter rule as fields: append `,` on every line except the last entry before `[end]`.
+
+### Rules & Round-Trip Behavior
+
+- **Section scoping:** Template rules are stored per section (`entry.templates` / `templateRulesBySection()`), so `[meta]` rules do not automatically leak into unrelated sections unless parsed into that section's rules.
+- **Control & NUL hygiene:** Raw template values are sanitized (`cleanRawValue`) to strip `\0`, ASCII control characters, and outer whitespace before serialization so no NUL leakage appears in `.tqd` output.
+- **Null / missing fields:** A field present in `entry.fields` with `Null` kind is still preserved during serialization so type/presence checks (such as `meta -> data`) do not lose keys on round-trip.
+- **Float `.0` retention:** Numeric defaults and serialized `float` values retain `.0` / decimal formatting where required so integer-valued floats do not collapse into plain integers during round-trip.
+
+### Example: Templates with Child Sections
+
+```tqd
+[meta]
+    @t str data,
+    @t float x,
+    @t int y: 0,
+    string title: "TQDF IO Test",
+    int version: 2,
+    bool enabled: true,
+    float z: 0.0
+[end]
+
+[meta.physics]
+    str data: "01",
+    float x: 1.0,
+    int y: 2,
+    float gravity: 9.81,
+    list samples: [1, 2.5, "tokat", true]
+[end]
+```
+
+---
+
+
 ## Usage
 
 ### 1. Quick File Selection & Querying (`header` -> `subheader` -> `child` -> Type)
 
-    #include "tqd.hpp"
-    #include <cstddef>
-    #include <iostream>
-    #include <string_view>
+```cpp
+#include "tqd.hpp"
+#include <cstddef>
+#include <iostream>
+#include <string_view>
 
-    namespace {
+namespace {
 
-    constexpr std::string_view kConfigFile = "config/app.tqd";
+constexpr std::string_view kConfigFile = "config/app.tqd";
 
-    } // namespace
+} // namespace
 
-    int main() {
-        const auto doc = TQDF::readTQD(kConfigFile);
-        if (!doc.ok) {
-            std::cerr << "Read error: " << doc.error << '\n';
-            return 1;
-        }
-
-        // String: header -> subheader -> child -> asString()
-        const auto host = doc.query()
-            .header("network")
-            .subheader("endpoint")
-            .child("host")
-            .asString();
-        if (host.has_value()) {
-            std::cout << "Host: " << *host << '\n';
-        }
-
-        // Int: header -> subheader -> child -> asInt()
-        const auto port = doc.query()
-            .header("network")
-            .subheader("endpoint")
-            .child("port")
-            .asInt();
-        if (port.has_value()) {
-            std::cout << "Port: " << *port << '\n';
-        }
-
-        // Bool: header -> child -> asBool()
-        const auto enabled = doc.query()
-            .header("app")
-            .child("enabled")
-            .asBool();
-        if (enabled.has_value()) {
-            std::cout << "Enabled: " << (*enabled ? "true" : "false") << '\n';
-        }
-
-        // Float: header -> child -> asFloat()
-        const auto scale = doc.query()
-            .header("app")
-            .child("scale")
-            .asFloat();
-        if (scale.has_value()) {
-            std::cout << "Scale: " << *scale << '\n';
-        }
-
-        // List: header -> subheader -> child -> items() / item(index)
-        const auto tagsRef = doc.query()
-            .header("app")
-            .subheader("meta")
-            .child("tags");
-        if (tagsRef.exists()) {
-            std::cout << "Tag count: " << tagsRef.items().size() << '\n';
-            const auto firstTag = tagsRef.item(std::size_t{0}).asString();
-            if (firstTag.has_value()) {
-                std::cout << "First tag: " << *firstTag << '\n';
-            }
-        }
-
-        return 0;
+int main() {
+    const auto doc = TQDF::readTQD(kConfigFile);
+    if (!doc.ok) {
+        std::cerr << "Read error: " << doc.error << '\n';
+        return 1;
     }
+
+    // String: header -> subheader -> child -> asString()
+    const auto host = doc.query()
+        .header("network")
+        .subheader("endpoint")
+        .child("host")
+        .asString();
+    if (host.has_value()) {
+        std::cout << "Host: " << *host << '\n';
+    }
+
+    // Int: header -> subheader -> child -> asInt()
+    const auto port = doc.query()
+        .header("network")
+        .subheader("endpoint")
+        .child("port")
+        .asInt();
+    if (port.has_value()) {
+        std::cout << "Port: " << *port << '\n';
+    }
+
+    // Bool: header -> child -> asBool()
+    const auto enabled = doc.query()
+        .header("app")
+        .child("enabled")
+        .asBool();
+    if (enabled.has_value()) {
+        std::cout << "Enabled: " << (*enabled ? "true" : "false") << '\n';
+    }
+
+    // Float: header -> child -> asFloat()
+    const auto scale = doc.query()
+        .header("app")
+        .child("scale")
+        .asFloat();
+    if (scale.has_value()) {
+        std::cout << "Scale: " << *scale << '\n';
+    }
+
+    // List: header -> subheader -> child -> items() / item(index)
+    const auto tagsRef = doc.query()
+        .header("app")
+        .subheader("meta")
+        .child("tags");
+    if (tagsRef.exists()) {
+        std::cout << "Tag count: " << tagsRef.items().size() << '\n';
+        const auto firstTag = tagsRef.item(std::size_t{0}).asString();
+        if (firstTag.has_value()) {
+            std::cout << "First tag: " << *firstTag << '\n';
+        }
+    }
+
+    return 0;
+}
+```
 
 ### 2. Convert Between `.tqd`, `.tqb`, and `.json`
 
-    #include "tqd.hpp"
-    #include <iostream>
-    #include <string>
+```cpp
+#include "tqd.hpp"
+#include <iostream>
+#include <string>
 
-    int main() {
-        std::string err;
+int main() {
+    std::string err;
 
-        // .tqd -> .tqb
-        if (!TQDF::convertTQDtoTQB("config/app.tqd", "config/app.tqb", &err)) {
-            std::cerr << "TQB conversion error: " << err << '\n';
-            return 1;
-        }
-
-        // .tqb -> .tqd
-        if (!TQDF::convertTQBtoTQD("config/app.tqb", "config/app_restored.tqd", &err, true)) {
-            std::cerr << "TQD restore error: " << err << '\n';
-            return 1;
-        }
-
-        // .tqd -> .json
-        if (!TQDF::convertTQDtoJSON("config/app.tqd", "config/app.json", 2, &err)) {
-            std::cerr << "JSON conversion error: " << err << '\n';
-            return 1;
-        }
-
-        // .json -> .tqd
-        if (!TQDF::convertJSONtoTQD("config/app.json", "config/app_from_json.tqd", &err, true)) {
-            std::cerr << "JSON to TQD conversion error: " << err << '\n';
-            return 1;
-        }
-
-        return 0;
+    // .tqd -> .tqb
+    if (!TQDF::convertTQDtoTQB("config/app.tqd", "config/app.tqb", &err)) {
+        std::cerr << "TQB conversion error: " << err << '\n';
+        return 1;
     }
+
+    // .tqb -> .tqd
+    if (!TQDF::convertTQBtoTQD("config/app.tqb", "config/app_restored.tqd", &err, true)) {
+        std::cerr << "TQD restore error: " << err << '\n';
+        return 1;
+    }
+
+    // .tqd -> .json
+    if (!TQDF::convertTQDtoJSON("config/app.tqd", "config/app.json", 2, &err)) {
+        std::cerr << "JSON conversion error: " << err << '\n';
+        return 1;
+    }
+
+    // .json -> .tqd
+    if (!TQDF::convertJSONtoTQD("config/app.json", "config/app_from_json.tqd", &err, true)) {
+        std::cerr << "JSON to TQD conversion error: " << err << '\n';
+        return 1;
+    }
+
+    return 0;
+}
+```
 
 ### 3. Link Against `libtqdf.a` in an External Project
 
-    g++ -std=c++17 app.cpp \
-      -Idist/tqdf-package/include/tqdf \
-      -Ldist/tqdf-package/lib \
-      -ltqdf \
-      -o app
+```bash
+g++ -std=c++17 app.cpp \
+  -Idist/tqdf-package/include/tqdf \
+  -Ldist/tqdf-package/lib \
+  -ltqdf \
+  -o app
+```
 
 ### 4. Build Script (`build.sh` / `build.bat`) vs. Run Script (`run.sh` / `run.bat`)
 
@@ -293,14 +364,14 @@ Benchmark and round-trip results on a `25`-section (`8190`-byte JSON) dataset ov
 - **JSON -> TQDF -> JSON Round-Trip:** `8190` bytes JSON input/output across `25` sections.
 - **TQDF <-> TQB (`v2`) Round-Trip:** `7957` bytes binary payload, `25` restored sections, exact match (`Round-trip match: OK`).
 - **Read Performance (`250` iterations):**
-  - `readTqdfFile` total: `559681.07 us` (`559.68 ms`) | avg: `2238.72 us`
-  - `readTqdfBinFile` total: `86982.31 us` (`86.98 ms`) | avg: `347.93 us`
-  - Speedup factor: **`6.43x`**
+  - `readTqdfFile` total: `982.81 ms` | avg: `3.93 ms`
+  - `readTqdfBinFile` total: `150.19 ms` | avg: `600.75 us`
+  - Speedup factor: **`6.54x`**
 
 ---
 
 ## Performance & Efficiency Status
 
 - **Payload size:** Using `uint32_t` lengths and a deduplicated **string table** in `v2` cut binary size from `9107` bytes to `7957` bytes (**~12.6%** smaller), below the `8190`-byte JSON payload.
-- **Read speed:** `readTqdfBinFile` is **~6.43x** faster than `readTqdfFile`, reducing load time on multi-section and list-heavy data.
+- **Read speed:** `readTqdfBinFile` is **~6.54x** faster than `readTqdfFile`, reducing load time on multi-section and list-heavy data.
 - **Status & next steps:** `v2` binary conversion, `tqd.hpp` single-header access, `ReadTqdResult::query()` / `SectionQuery` / `ValueRef` lookup APIs, `CMake` install rules, and `build.sh` / `build.bat` scripts are in place; end-to-end external project verification of `dist/tqdf-package` is ongoing.

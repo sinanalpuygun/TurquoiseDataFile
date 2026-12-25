@@ -1,5 +1,6 @@
 #include "io_writer.hpp"
 
+
 #include <cstddef>
 #include <fstream>
 #include <sstream>
@@ -9,9 +10,32 @@
 #include <vector>
 
 namespace TQDF::IO {
+    
 
     namespace {
+        std::string cleanRawValue(std::string_view sv) {
+            std::string out;
+            out.reserve(sv.size());
 
+            for (unsigned char ch : sv) {
+                if (ch == '\0' || ch < 0x20 || ch == 0x7F) {
+                    continue;
+                }
+                out.push_back(static_cast<char>(ch));
+            }
+
+            while (!out.empty() &&
+                (out.back() == ' ' || out.back() == '\t' || out.back() == '\r' || out.back() == '\n')) {
+                out.pop_back();
+            }
+
+            std::size_t start = 0;
+            while (start < out.size() && (out[start] == ' ' || out[start] == '\t')) {
+                ++start;
+            }
+
+            return out.substr(start);
+        }
         std::string escapeString(std::string_view input) {
             std::string out;
             out.reserve(input.size());
@@ -41,7 +65,7 @@ namespace TQDF::IO {
             }
         }
 
-        void appendTqdfValue(const Data::Node* node, std::ostringstream& out) {
+       void appendTqdfValue(const Data::Node* node, std::ostringstream& out) {
             if (node == nullptr) {
                 out << "\"\"";
                 return;
@@ -57,9 +81,19 @@ namespace TQDF::IO {
                 case Data::ValueKind::Int:
                     out << node->as_int();
                     break;
-                case Data::ValueKind::Float:
-                    out << node->as_float();
+                case Data::ValueKind::Float: {
+                    const double v = node->as_float();
+                    std::ostringstream fss;
+                    fss << v;
+                    std::string s = fss.str();
+                    if (s.find('.') == std::string::npos &&
+                        s.find('e') == std::string::npos &&
+                        s.find('E') == std::string::npos) {
+                        s += ".0";
+                    }
+                    out << s;
                     break;
+                }
                 case Data::ValueKind::String:
                     out << '"' << escapeString(node->as_string()) << '"';
                     break;
@@ -214,8 +248,8 @@ namespace TQDF::IO {
             return true;
         }
 
-    } 
-    
+    } // namespace
+
     std::string normalizeTqdfPath(std::string_view filePath) {
         constexpr std::string_view ext = ".tqd";
         std::string result(filePath);
@@ -274,14 +308,44 @@ namespace TQDF::IO {
 
         for (const auto& [headerPath, entry] : sections) {
             out << '[' << headerPath << "]\n";
+
+            std::vector<std::string> lines;
+            lines.reserve(entry.templates.size() + entry.fields.size());
+
+            for (const auto& tpl : entry.templates) {
+                std::ostringstream line;
+                line << "    @t";
+                if (!tpl.expectedType.empty()) {
+                    line << ' ' << tpl.expectedType;
+                }
+                line << ' ' << tpl.name;
+                if (tpl.hasValue) {
+                    const std::string cleaned = cleanRawValue(tpl.rawValue);
+                    if (!cleaned.empty()) {
+                        line << ": " << cleaned;
+                    }
+                }
+                lines.push_back(line.str());
+            }
+
             for (const auto& [key, valNode] : entry.fields) {
                 const char* typePrefix = writeExplicitTypes && valNode != nullptr
                     ? explicitTypePrefix(valNode->kind())
                     : "";
-                out << "    " << typePrefix << key << ": ";
-                appendTqdfValue(valNode, out);
+                std::ostringstream line;
+                line << "    " << typePrefix << key << ": ";
+                appendTqdfValue(valNode, line);
+                lines.push_back(line.str());
+            }
+
+            for (std::size_t i = 0; i < lines.size(); ++i) {
+                out << lines[i];
+                if (i + 1 < lines.size()) {
+                    out << ',';
+                }
                 out << '\n';
             }
+
             out << "[end]\n\n";
         }
 
@@ -317,4 +381,4 @@ namespace TQDF::IO {
         return writeTqdfFile(filePath, sections, outError, false);
     }
 
-}
+} // namespace TQDF::IO

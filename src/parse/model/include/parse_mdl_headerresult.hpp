@@ -8,4 +8,4 @@ namespace TQDF::Parse::Model {
     HeaderKind kind{HeaderKind::Invalid};
     std::string name{};
   };
-} // namespace TQDF::Parse::Model
+}

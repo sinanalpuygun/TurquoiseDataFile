@@ -18,7 +18,10 @@ set(
     ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_result.hpp
     ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_error.hpp
     ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_type_outpud.hpp
+    ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_template_field.hpp
+    ${PROJECT_SOURCE_DIR}/parse/model/include/parse_mdl_template_directive.hpp
     # Parse
+    ${PROJECT_SOURCE_DIR}/parse/include/template.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/value_node.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/parse_header.hpp
     ${PROJECT_SOURCE_DIR}/parse/include/parse_sub_header.hpp

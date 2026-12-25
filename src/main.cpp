@@ -12,8 +12,8 @@
 #if defined(TQDF_MODE_TEST)
 #include "test_io.hpp"
 #include "test_io_convert.hpp"
-#include "test_type.hpp"
 #include "test_parser.hpp"
+#include "test_type.hpp"
 #endif
 
 namespace {
@@ -35,6 +35,11 @@ int runTestMode(std::string_view assetDir) {
 
     if (!TQDF::Test::runTypeTests(gc, parser, assetDir)) {
         std::cerr << "[MAIN][TEST] runTypeTests failed.\n";
+        return 1;
+    }
+
+    if (!TQDF::Test::runParserTests(gc, parser, assetDir)) {
+        std::cerr << "[MAIN][TEST] runParserTests failed.\n";
         return 1;
     }
 
