@@ -74,7 +74,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           INPUT_TAG: ${{ inputs.tag }}
+          REPO: ${{ github.repository }}
         run: |
           TAG_NAME="${RELEASE_TAG:-$INPUT_TAG}"
           test -n "$TAG_NAME"
-          gh release upload "$TAG_NAME" release-assets/* --clobber
+          gh release upload "$TAG_NAME" release-assets/* -R "$REPO" --clobber
