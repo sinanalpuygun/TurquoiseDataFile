@@ -1,4 +1,4 @@
-.*
+
 .directory
 secret/
 /secret/
@@ -6,7 +6,14 @@ dist/
 /dist/
 build/
 /build/
+build-*/
 /.cache/
 .clangd
 run.bat
 run.sh
+__pycache__/
+*.pyc
+.rustc_info*
+target/
+out/
+compile_commands.json

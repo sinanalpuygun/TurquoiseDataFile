@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.12)
 
-project(TURQUOISEDataFile VERSION 0.0.1 LANGUAGES CXX)
+project(TURQUOISEDataFile VERSION 0.2.0.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -58,43 +58,8 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         "${CMAKE_SOURCE_DIR}/assets"
         "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
 )
+include("${PROJECT_IMPORT_DIR}/import_install.cmake")
 
-if(TQDF_ENABLE_INSTALL)
-    include(GNUInstallDirs)
-
-    set(_TQDF_INSTALL_TARGETS tqdf)
-    if(TQDF_BUILD_SHARED)
-        list(APPEND _TQDF_INSTALL_TARGETS tqdf_shared)
-    endif()
-
-    install(TARGETS ${_TQDF_INSTALL_TARGETS}
-        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-    )
-
-    if(EXISTS "${PROJECT_SOURCE_DIR}/tqd.hpp")
-        install(FILES "${PROJECT_SOURCE_DIR}/tqd.hpp"
-            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/tqdf
-        )
-    endif()
-
-    if(EXISTS "${PROJECT_INCLUDE_DIR}/tqdf/tqd_c.h")
-        install(FILES "${PROJECT_INCLUDE_DIR}/tqdf/tqd_c.h"
-            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/tqdf
-        )
-    endif()
-
-    foreach(_inc_dir IN LISTS _TQDF_ALL_INCLUDE_DIRS)
-        if(EXISTS "${_inc_dir}")
-            install(DIRECTORY "${_inc_dir}/"
-                DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/tqdf
-                FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h"
-            )
-        endif()
-    endforeach()
-endif()
 if(TQDF_BUILD_TESTS AND EXISTS "${CMAKE_SOURCE_DIR}/test/cmake/test.cmake")
     include("${CMAKE_SOURCE_DIR}/test/cmake/test.cmake")
 endif()
-

@@ -1,5 +1,7 @@
 include_guard(GLOBAL)
 
+option(TQDF_BUILD_SHARED "Build shared library target (tqdf_shared)" OFF)
+
 list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/src/main\\.cpp$")
 list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/src/tqd_c\\.cpp$")
 list(FILTER TQDF_LIB_SOURCES EXCLUDE REGEX ".*/src/tqdf_c\\.cpp$")
@@ -29,11 +31,11 @@ if(TQDF_BUILD_SHARED)
 
     target_link_libraries(tqdf_shared PRIVATE TQDF::tqdf)
 
-    target_include_directories(tqdf_shared
-        PUBLIC
-            $<BUILD_INTERFACE:${_TQDF_ALL_INCLUDE_DIRS}>
-            $<INSTALL_INTERFACE:include/tqdf>
-    )
+    target_include_directories(tqdf
+    PUBLIC
+        $<BUILD_INTERFACE:${_TQDF_ALL_INCLUDE_DIRS}>
+        $<INSTALL_INTERFACE:include/tqdf>
+)
 
     target_compile_definitions(tqdf_shared
         PRIVATE
@@ -43,9 +45,9 @@ if(TQDF_BUILD_SHARED)
     )
 
     set_target_properties(tqdf_shared PROPERTIES
-        OUTPUT_NAME "tqdf"
+        OUTPUT_NAME "tqdf_shared"
         ARCHIVE_OUTPUT_NAME "tqdf_shared"
-        RUNTIME_OUTPUT_NAME "tqdf"
+        RUNTIME_OUTPUT_NAME "tqdf_shared"
         VERSION ${PROJECT_VERSION}
         SOVERSION 0
         C_VISIBILITY_PRESET hidden
@@ -59,6 +61,10 @@ if(TQDF_BUILD_SHARED)
             MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
         )
     endif()
+elseif(MSVC)
+    set_property(TARGET tqdf PROPERTY
+        MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+    )
 endif()
 
 set(TQDF_EXE_SOURCES ${PROJECT_SOURCES})

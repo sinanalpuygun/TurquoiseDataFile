@@ -1,25 +1,40 @@
 @echo off
-setlocal
+setlocal EnableDelayedExpansion
 
-set "BUILD_DIR=build"
-set "DIST_DIR=dist\tqdf-package"
+set "OS_NAME=windows"
 
-set "GEN_ARGS="
+set "ARCH_RAW=%PROCESSOR_ARCHITECTURE%"
+if /I "%ARCH_RAW%"=="AMD64" (
+    set "ARCH_NAME=x64"
+) else if /I "%ARCH_RAW%"=="ARM64" (
+    set "ARCH_NAME=arm64"
+) else (
+    set "ARCH_NAME=%ARCH_RAW%"
+)
+
+set "TARGET_TAG=%OS_NAME%-%ARCH_NAME%"
+set "BUILD_DIR=build-%TARGET_TAG%"
+set "DIST_DIR=dist\tqdf-package-%TARGET_TAG%"
+
+set "GENERATOR_ARGS="
 where ninja >nul 2>&1
-if %errorlevel%==0 set "GEN_ARGS=-G Ninja"
+if %ERRORLEVEL% EQU 0 (
+    set "GENERATOR_ARGS=-G Ninja"
+)
 
-cmake -B "%BUILD_DIR%" %GEN_ARGS% -DTQDF_BUILD_TESTS=OFF -DTQDF_MODE=RUN
-if errorlevel 1 goto :fail
+if exist "%DIST_DIR%" rmdir /s /q "%DIST_DIR%"
+
+cmake -B "%BUILD_DIR%" %GENERATOR_ARGS% ^
+    -DTQDF_BUILD_TESTS=OFF ^
+    -DTQDF_BUILD_SHARED=OFF ^
+    -DTQDF_ENABLE_INSTALL=ON ^
+    -DTQDF_MODE=RUN
+if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
 cmake --build "%BUILD_DIR%"
-if errorlevel 1 goto :fail
+if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
 cmake --install "%BUILD_DIR%" --prefix "%DIST_DIR%"
-if errorlevel 1 goto :fail
+if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
 
-echo [BUILD] Complete. Package: %DIST_DIR%
-exit /b 0
-
-:fail
-echo [BUILD] Package build failed.
-exit /b 1
+echo [BUILD] Complete. Build: %BUILD_DIR% | Package: %DIST_DIR%

@@ -1,11 +1,41 @@
 #pragma once
 
+#include <string>
+#include <string_view>
+
+#if defined(__has_include)
+#if __has_include("internal/io_reader.hpp")
+#define TQDF_INTERNAL_PREFIX "internal/"
+#else
+#define TQDF_INTERNAL_PREFIX ""
+#endif
+#else
+#define TQDF_INTERNAL_PREFIX "internal/"
+#endif
+
+#define TQDF_INCLUDE_INTERNAL(header) <tqdf/header> 
+
+#if defined(__has_include)
+#if __has_include("internal/io_reader.hpp")
+#include "internal/io_reader.hpp"
+#include "internal/garbage_collector.hpp"
+#include "internal/io_writer.hpp"
+#include "internal/parser.hpp"
+#include "internal/section_query.hpp"
+#else
+#include "io_reader.hpp"
 #include "garbage_collector.hpp"
 #include "io_writer.hpp"
 #include "parser.hpp"
 #include "section_query.hpp"
-#include <string>
-#include <string_view>
+#endif
+#else
+#include "internal/io_reader.hpp"
+#include "internal/garbage_collector.hpp"
+#include "internal/io_writer.hpp"
+#include "internal/parser.hpp"
+#include "internal/section_query.hpp"
+#endif
 
 namespace TQDF {
 
