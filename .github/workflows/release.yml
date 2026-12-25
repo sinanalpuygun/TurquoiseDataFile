@@ -53,7 +53,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path artifacts | Out-Null
-          Compress-Archive -Path dist\tqdf-package-windows-x64 -DestinationPath artifacts\tqdf-package-windows-x64.zip -Force
+          Compress-Archive -Path dist\\tqdf-package-windows-x64 -DestinationPath artifacts\\tqdf-package-windows-x64.zip -Force
 
       - uses: actions/upload-artifact@v4
         with:
@@ -72,6 +72,9 @@ jobs:
       - name: Upload to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG_NAME: ${{ github.event.release.tag_name || inputs.tag }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
+          TAG_NAME="${RELEASE_TAG:-$INPUT_TAG}"
+          test -n "$TAG_NAME"
           gh release upload "$TAG_NAME" release-assets/* --clobber
