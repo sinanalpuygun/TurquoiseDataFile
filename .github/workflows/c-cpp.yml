@@ -42,12 +42,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup MSVC developer environment
-        uses: ilamovski/msvcvars@v1
-
-      - name: Build static package
+      - name: Build static package (MSVC)
         shell: cmd
-        run: build.bat
+        run: |
+          for /f "tokens=*" %%i in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath') do set "VSINSTALL=%%i"
+          call "%VSINSTALL%\VC\Auxiliary\Build\vcvars64.bat"
+          build.bat
 
       - name: Archive Windows package
         shell: pwsh
