@@ -29,12 +29,12 @@ cmake -B "%BUILD_DIR%" %GENERATOR_ARGS% ^
     -DTQDF_BUILD_SHARED=OFF ^
     -DTQDF_ENABLE_INSTALL=ON ^
     -DTQDF_MODE=RUN
-if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+if errorlevel 1 exit /b 1
 
 cmake --build "%BUILD_DIR%"
-if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+if errorlevel 1 exit /b 1
 
 cmake --install "%BUILD_DIR%" --prefix "%DIST_DIR%"
-if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
+if errorlevel 1 exit /b 1
 
-echo [BUILD] Complete. Build: %BUILD_DIR% | Package: %DIST_DIR%
+echo [BUILD] Complete. Build: %BUILD_DIR% - Package: %DIST_DIR%
