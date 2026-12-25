@@ -78,4 +78,7 @@ jobs:
         run: |
           TAG_NAME="${RELEASE_TAG:-$INPUT_TAG}"
           test -n "$TAG_NAME"
+          if ! gh release view "$TAG_NAME" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG_NAME" -R "$REPO" --title "$TAG_NAME" --generate-notes
+          fi
           gh release upload "$TAG_NAME" release-assets/* -R "$REPO" --clobber
